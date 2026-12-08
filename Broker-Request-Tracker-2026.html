@@ -95,6 +95,7 @@
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
       --tw-duration: initial;
+      --tw-ease: initial;
     }
   }
 }
@@ -213,6 +214,7 @@
     --radius-lg: .5rem;
     --radius-xl: .75rem;
     --radius-2xl: 1rem;
+    --ease-in-out: cubic-bezier(.4, 0, .2, 1);
     --animate-spin: spin 1s linear infinite;
     --animate-pulse: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
     --default-transition-duration: .15s;
@@ -1883,6 +1885,10 @@
     }
   }
 
+  .bg-red-500 {
+    background-color: var(--color-red-500);
+  }
+
   .bg-red-500\/15 {
     background-color: #fb2c3626;
   }
@@ -3021,6 +3027,11 @@
   .duration-300 {
     --tw-duration: .3s;
     transition-duration: .3s;
+  }
+
+  .ease-in-out {
+    --tw-ease: var(--ease-in-out);
+    transition-timing-function: var(--ease-in-out);
   }
 
   .select-none {
@@ -4164,34 +4175,22 @@
   }
 }
 
-@keyframes oriSoftPulseLight {
-  0%, 100% {
-    background-color: #ef444409;
-  }
-
-  50% {
-    background-color: #ef444425;
-  }
-}
-
-@keyframes oriSoftPulseDark {
-  0%, 100% {
-    background-color: #ef44440f;
-  }
-
-  50% {
-    background-color: #ef444430;
-  }
-}
-
 .ori-pending-pulse {
-  animation: 2.8s ease-in-out infinite oriSoftPulseLight;
+  background-color: #ef444416;
   box-shadow: inset -3px 0 #e11d48b8;
 }
 
+.ori-pending-pulse:hover {
+  background-color: #ef444421;
+}
+
 .dark .ori-pending-pulse {
-  animation: 2.8s ease-in-out infinite oriSoftPulseDark;
+  background-color: #ef444421;
   box-shadow: inset -3px 0 #fb7185bf;
+}
+
+.dark .ori-pending-pulse:hover {
+  background-color: #ef44442e;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4569,6 +4568,11 @@
 }
 
 @property --tw-duration {
+  syntax: "*";
+  inherits: false
+}
+
+@property --tw-ease {
   syntax: "*";
   inherits: false
 }
@@ -21424,7 +21428,7 @@ var BrokerTable = ({ lang, role, canTransfer, canDelete, readOnly, loading, rows
 								ratingCounts.pendingOri > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 									className: "inline-flex items-center gap-1 text-red-700 dark:text-red-300",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2.5 h-2.5 rounded-xs bg-red-500/70 animate-pulse inline-block" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-2.5 h-2.5 rounded-xs bg-red-500/70 inline-block" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t(lang, "بدون أورينتيشن", "No Orientation") }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "font-mono tabular-nums px-1.5 py-0.5 rounded bg-red-500/15 text-red-800 dark:text-red-200",
