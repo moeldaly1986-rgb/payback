@@ -140,6 +140,9 @@
     --color-emerald-800: oklch(43.2% .095 166.913);
     --color-emerald-900: oklch(37.8% .077 168.94);
     --color-emerald-950: oklch(26.2% .051 172.552);
+    --color-teal-400: oklch(77.7% .152 181.912);
+    --color-teal-600: oklch(60% .118 184.704);
+    --color-teal-700: oklch(51.1% .096 186.391);
     --color-sky-50: oklch(97.7% .013 236.62);
     --color-sky-100: oklch(95.1% .026 236.824);
     --color-sky-200: oklch(90.1% .058 230.902);
@@ -919,6 +922,10 @@
     max-width: 96px;
   }
 
+  .max-w-\[130px\] {
+    max-width: 130px;
+  }
+
   .max-w-\[145px\] {
     max-width: 145px;
   }
@@ -1471,6 +1478,10 @@
     .border-emerald-300\/80 {
       border-color: color-mix(in oklab, var(--color-emerald-300) 80%, transparent);
     }
+  }
+
+  .border-emerald-700 {
+    border-color: var(--color-emerald-700);
   }
 
   .border-emerald-800 {
@@ -2137,6 +2148,10 @@
     }
   }
 
+  .bg-teal-600 {
+    background-color: var(--color-teal-600);
+  }
+
   .bg-white {
     background-color: var(--color-white);
   }
@@ -2749,12 +2764,32 @@
     color: var(--color-emerald-700);
   }
 
+  .text-emerald-700\/90 {
+    color: #007956e6;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-emerald-700\/90 {
+      color: color-mix(in oklab, var(--color-emerald-700) 90%, transparent);
+    }
+  }
+
   .text-emerald-800 {
     color: var(--color-emerald-800);
   }
 
   .text-emerald-900 {
     color: var(--color-emerald-900);
+  }
+
+  .text-emerald-900\/80 {
+    color: #004e3bcc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-emerald-900\/80 {
+      color: color-mix(in oklab, var(--color-emerald-900) 80%, transparent);
+    }
   }
 
   .text-red-400 {
@@ -2831,6 +2866,10 @@
 
   .text-slate-900 {
     color: var(--color-slate-900);
+  }
+
+  .text-teal-700 {
+    color: var(--color-teal-700);
   }
 
   .text-white {
@@ -3062,6 +3101,10 @@
       border-color: oklab(71.5765% .015893 .109665 / .6);
     }
 
+    .hover\:border-emerald-500:hover {
+      border-color: var(--color-emerald-500);
+    }
+
     .hover\:border-slate-300:hover {
       border-color: var(--color-slate-300);
     }
@@ -3126,6 +3169,10 @@
 
     .hover\:bg-emerald-700:hover {
       background-color: var(--color-emerald-700);
+    }
+
+    .hover\:bg-emerald-800:hover {
+      background-color: var(--color-emerald-800);
     }
 
     .hover\:bg-red-50:hover {
@@ -3302,6 +3349,10 @@
     outline-style: none;
   }
 
+  .disabled\:cursor-default:disabled {
+    cursor: default;
+  }
+
   .disabled\:cursor-not-allowed:disabled {
     cursor: not-allowed;
   }
@@ -3324,6 +3375,10 @@
 
   .disabled\:opacity-65:disabled {
     opacity: .65;
+  }
+
+  .disabled\:opacity-90:disabled {
+    opacity: .9;
   }
 
   @media (min-width: 40rem) {
@@ -3486,8 +3541,22 @@
     }
   }
 
+  .dark\:border-emerald-500:where(.dark, .dark *) {
+    border-color: var(--color-emerald-500);
+  }
+
   .dark\:border-emerald-700:where(.dark, .dark *) {
     border-color: var(--color-emerald-700);
+  }
+
+  .dark\:border-emerald-800\/80:where(.dark, .dark *) {
+    border-color: #005f46cc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:border-emerald-800\/80:where(.dark, .dark *) {
+      border-color: color-mix(in oklab, var(--color-emerald-800) 80%, transparent);
+    }
   }
 
   .dark\:border-emerald-900:where(.dark, .dark *) {
@@ -3706,6 +3775,10 @@
 
   .dark\:bg-emerald-400:where(.dark, .dark *) {
     background-color: var(--color-emerald-400);
+  }
+
+  .dark\:bg-emerald-600:where(.dark, .dark *) {
+    background-color: var(--color-emerald-600);
   }
 
   .dark\:bg-emerald-900\/60:where(.dark, .dark *) {
@@ -3956,6 +4029,16 @@
     color: var(--color-emerald-200);
   }
 
+  .dark\:text-emerald-200\/80:where(.dark, .dark *) {
+    color: #a4f4cfcc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:text-emerald-200\/80:where(.dark, .dark *) {
+      color: color-mix(in oklab, var(--color-emerald-200) 80%, transparent);
+    }
+  }
+
   .dark\:text-emerald-300:where(.dark, .dark *) {
     color: var(--color-emerald-300);
   }
@@ -4024,6 +4107,10 @@
     color: var(--color-slate-800);
   }
 
+  .dark\:text-teal-400:where(.dark, .dark *) {
+    color: var(--color-teal-400);
+  }
+
   .dark\:text-white:where(.dark, .dark *) {
     color: var(--color-white);
   }
@@ -4085,6 +4172,14 @@
       }
     }
 
+    .dark\:hover\:bg-emerald-500:where(.dark, .dark *):hover {
+      background-color: var(--color-emerald-500);
+    }
+
+    .dark\:hover\:bg-emerald-600:where(.dark, .dark *):hover {
+      background-color: var(--color-emerald-600);
+    }
+
     .dark\:hover\:bg-emerald-950\/60:where(.dark, .dark *):hover {
       background-color: #002c2299;
     }
@@ -4092,6 +4187,16 @@
     @supports (color: color-mix(in lab, red, red)) {
       .dark\:hover\:bg-emerald-950\/60:where(.dark, .dark *):hover {
         background-color: color-mix(in oklab, var(--color-emerald-950) 60%, transparent);
+      }
+    }
+
+    .dark\:hover\:bg-emerald-950\/70:where(.dark, .dark *):hover {
+      background-color: #002c22b3;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-emerald-950\/70:where(.dark, .dark *):hover {
+        background-color: color-mix(in oklab, var(--color-emerald-950) 70%, transparent);
       }
     }
 
@@ -4592,7 +4697,7 @@
   </head>
   <body class="bg-[#F5F7FA] text-[#111B2E] dark:bg-[#0B1220] dark:text-[#EEF2F8] antialiased selection:bg-[#C69C4B]/25">
     <div id="root"></div>
-      <script type="module">// \0rolldown/runtime.js
+  <script type="module">// \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -17693,6 +17798,11 @@ function normalizeRequestStatus(val) {
 	if (low === "closed" || low === "مغلق" || low === "مقفول") return "Closed";
 	return "Open";
 }
+function normalizeVisitDone(val) {
+	if (typeof val === "boolean") return val;
+	const low = String(val ?? "").trim().toLowerCase();
+	return low === "true" || low === "yes" || low === "نعم" || low === "1" || low === "تم" || low === "visit";
+}
 function isBrokerOwnedBy(row, empName) {
 	const target = empName.trim().toLowerCase();
 	if (!target) return false;
@@ -17785,6 +17895,9 @@ function createEmptyRequestRow(employee, reqDate) {
 		closeNote: "",
 		closedAt: "",
 		closedBy: "",
+		visitDone: false,
+		visitDate: "",
+		visitNote: "",
 		dirty: true,
 		synced: false
 	};
@@ -17947,6 +18060,9 @@ function mapRawRequest(r, idx) {
 		closeNote: String(r.closeNote || "").trim(),
 		closedAt: String(r.closedAt || "").trim(),
 		closedBy: String(r.closedBy || "").trim(),
+		visitDone: normalizeVisitDone(r.visitDone),
+		visitDate: normalizeDateValue(r.visitDate),
+		visitNote: String(r.visitNote || "").trim(),
 		dirty: false,
 		synced: true
 	};
@@ -18281,7 +18397,7 @@ async function testSheetConnection(url) {
 		};
 	}
 }
-var CENTRAL_APPS_SCRIPT_CODE = `// Proker — Broker & Request Tracker Central Google Apps Script (v5 — Backward-Compatible Location, Received Date, Shared Brokers, Request Closing & Sub-Admin AuditLog)
+var CENTRAL_APPS_SCRIPT_CODE = `// Proker — Broker & Request Tracker Central Google Apps Script (v6 — Backward-Compatible Request Visits, Location, Received Date, Shared Brokers, Request Closing & Sub-Admin AuditLog)
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || 'read';
   const reqEmp = String((e && e.parameter && e.parameter.employee) || '').trim();
@@ -18312,7 +18428,7 @@ function doGet(e) {
     return jsonOut_({ ok: true, broker: brokerRows, request: requestRows, access: accessList, admins: adminsList, auditLog: auditLog });
   }
 
-  return jsonOut_({ ok: true, message: 'Proker Central Web App Active (v5)' });
+  return jsonOut_({ ok: true, message: 'Proker Central Web App Active (v6)' });
 }
 
 function doPost(e) {
@@ -18494,7 +18610,10 @@ function doPost(e) {
         String(row.closeReason || '').trim(),
         String(row.closeNote || '').trim(),
         String(row.closedAt || '').trim(),
-        String(row.closedBy || '').trim()
+        String(row.closedBy || '').trim(),
+        row.visitDone ? 'Yes' : '',
+        String(row.visitDate || '').trim(),
+        String(row.visitNote || '').trim()
       ];
       upsertRowByIdOrIndex_(sh, rowId, 10, row.sheetRow, values);
     }
@@ -18546,7 +18665,7 @@ function restoreFullBackup_(ss, payload) {
   // 2. Restore Request sheet
   const shR = ensureSheetWithHeaders_(ss, 'Request');
   if (shR.getLastRow() > 1) {
-    shR.getRange(2, 1, shR.getLastRow() - 1, Math.max(15, shR.getLastColumn())).clearContent();
+    shR.getRange(2, 1, shR.getLastRow() - 1, Math.max(18, shR.getLastColumn())).clearContent();
   }
   const reqValues = requests
     .filter(r => r && (String(r.company || '').trim() || String(r.agentName || '').trim() || String(r.details || '').trim()))
@@ -18565,10 +18684,13 @@ function restoreFullBackup_(ss, payload) {
       String(r.closeReason || '').trim(),
       String(r.closeNote || '').trim(),
       String(r.closedAt || '').trim(),
-      String(r.closedBy || '').trim()
+      String(r.closedBy || '').trim(),
+      r.visitDone ? 'Yes' : '',
+      String(r.visitDate || '').trim(),
+      String(r.visitNote || '').trim()
     ]);
   if (reqValues.length > 0) {
-    shR.getRange(2, 1, reqValues.length, 15).setValues(reqValues);
+    shR.getRange(2, 1, reqValues.length, 18).setValues(reqValues);
   }
 
   // 3. Restore Access sheet (preserving existing passwords where employee names match)
@@ -18959,7 +19081,7 @@ function ensureSheetWithHeaders_(ss, name) {
   if (!sh) sh = ss.insertSheet(name);
   const headers = name === 'Broker'
     ? ['Employee','Broker Name','Role','Phone','Sales Count','Orientation Date','Orientation Status','Orientation Count','WorkShop Status','WorkShop Count','Company Rating','Request Count','Note Date','Latest Notes','Notes History','Row ID','Shared Employee','Location','Received Date']
-    : ['Employee','Broker Name','Agent Name','Agent Phone','Request Date','Request Type','Edit Date','Request Details','Details History','Row ID','Request Status','Close Reason','Close Note','Closed At','Closed By'];
+    : ['Employee','Broker Name','Agent Name','Agent Phone','Request Date','Request Type','Edit Date','Request Details','Details History','Row ID','Request Status','Close Reason','Close Note','Closed At','Closed By','Visit Done','Visit Date','Visit Note'];
   if (sh.getLastRow() === 0) {
     sh.appendRow(headers);
   } else {
@@ -19014,7 +19136,7 @@ function formatDateCell_(v) {
 function readSheetRows_(ss, name) {
   const sh = ss.getSheetByName(name);
   if (!sh || sh.getLastRow() < 2) return [];
-  const cols = Math.max(sh.getLastColumn(), name === 'Broker' ? 19 : 15);
+  const cols = Math.max(sh.getLastColumn(), name === 'Broker' ? 19 : 18);
   const data = sh.getRange(2, 1, sh.getLastRow() - 1, cols).getValues();
   if (name === 'Broker') {
     return data.map((r, idx) => ({
@@ -19056,7 +19178,10 @@ function readSheetRows_(ss, name) {
     closeReason: String(r[11] || ''),
     closeNote: String(r[12] || ''),
     closedAt: String(r[13] || ''),
-    closedBy: String(r[14] || '')
+    closedBy: String(r[14] || ''),
+    visitDone: String(r[15] || '').trim().toLowerCase() === 'yes' || r[15] === true,
+    visitDate: formatDateCell_(r[16]),
+    visitNote: String(r[17] || '')
   }));
 }
 
@@ -19593,8 +19718,9 @@ function buildRequestsSheet(reqRows) {
 	const valid = groupRequestsByCompany(reqRows.filter((r) => isRequestComplete(r)));
 	const openCount = valid.filter((r) => r.reqStatus !== "Closed").length;
 	const closedCount = valid.filter((r) => r.reqStatus === "Closed").length;
-	const colCount = 12;
-	const lastCol = colLetter(11);
+	const visitCount = valid.filter((r) => r.visitDone).length;
+	const colCount = 15;
+	const lastCol = colLetter(14);
 	const bannerCells = (text, s) => Array.from({ length: colCount }, (_, i) => ({
 		v: i === 0 ? text : "",
 		s
@@ -19606,7 +19732,7 @@ function buildRequestsSheet(reqRows) {
 		},
 		{
 			height: 22,
-			cells: bannerCells(`تاريخ التصدير: ${todayStr()}   |   إجمالي الطلبات: ${valid.length} (شغّال: ${openCount} / مقفول: ${closedCount})   |   Developed by Mohamed Eldaly`, 2)
+			cells: bannerCells(`تاريخ التصدير: ${todayStr()}   |   إجمالي الطلبات: ${valid.length} (شغّال: ${openCount} / مقفول: ${closedCount} / فيست: ${visitCount})   |   Developed by Mohamed Eldaly`, 2)
 		},
 		{
 			height: 28,
@@ -19620,6 +19746,9 @@ function buildRequestsSheet(reqRows) {
 				"نوع الطلب",
 				"تاريخ التعديل",
 				"تفاصيل طلب البروكر",
+				"تم الفيست؟",
+				"تاريخ الفيست",
+				"ملاحظة الفيست",
 				"حالة الطلب",
 				"سبب الغلق",
 				"تاريخ الغلق"
@@ -19691,6 +19820,18 @@ function buildRequestsSheet(reqRows) {
 					s: st.txt
 				},
 				{
+					v: r.visitDone ? "نعم" : "لا",
+					s: r.visitDone ? 9 : st.num
+				},
+				{
+					v: r.visitDone ? r.visitDate || "" : "",
+					s: st.num
+				},
+				{
+					v: r.visitDone ? r.visitNote || "" : "",
+					s: st.txt
+				},
+				{
 					v: isClosed ? "مقفول" : "شغّال",
 					s: isClosed ? 7 : 9
 				},
@@ -19745,6 +19886,18 @@ function buildRequestsSheet(reqRows) {
 				s: 16
 			},
 			{
+				v: `${visitCount} فيست`,
+				s: 17
+			},
+			{
+				v: "",
+				s: 17
+			},
+			{
+				v: "",
+				s: 16
+			},
+			{
 				v: `شغّال ${openCount} / مقفول ${closedCount}`,
 				s: 17
 			},
@@ -19770,6 +19923,9 @@ function buildRequestsSheet(reqRows) {
 			14,
 			15,
 			38,
+			12,
+			14,
+			24,
 			15,
 			24,
 			14
@@ -19796,6 +19952,7 @@ function buildSummarySheet(brokerRows, reqRows) {
 				reqs: 0,
 				openReqs: 0,
 				closedReqs: 0,
+				visits: 0,
 				excellent: 0,
 				good: 0,
 				avg: 0,
@@ -19825,10 +19982,11 @@ function buildSummarySheet(brokerRows, reqRows) {
 		cur.reqs += 1;
 		if (r.reqStatus === "Closed") cur.closedReqs += 1;
 		else cur.openReqs += 1;
+		if (r.visitDone) cur.visits += 1;
 	}
 	const list = Array.from(empMap.values()).sort((a, b) => b.companies - a.companies);
-	const colCount = 12;
-	const lastCol = colLetter(11);
+	const colCount = 13;
+	const lastCol = colLetter(12);
 	const bannerCells = (text, s) => Array.from({ length: colCount }, (_, i) => ({
 		v: i === 0 ? text : "",
 		s
@@ -19853,6 +20011,7 @@ function buildSummarySheet(brokerRows, reqRows) {
 				"إجمالي الريكوستات",
 				"ريكوست شغّال",
 				"ريكوست مقفول",
+				"عدد الفيستات",
 				"ممتاز",
 				"جيد",
 				"متوسط",
@@ -19909,6 +20068,11 @@ function buildSummarySheet(brokerRows, reqRows) {
 					num: true
 				},
 				{
+					v: item.visits,
+					s: 9,
+					num: true
+				},
+				{
 					v: item.excellent,
 					s: 9,
 					num: true
@@ -19941,6 +20105,7 @@ function buildSummarySheet(brokerRows, reqRows) {
 	const totReq = validR.length;
 	const totOpen = validR.filter((r) => r.reqStatus !== "Closed").length;
 	const totClosed = validR.filter((r) => r.reqStatus === "Closed").length;
+	const totVisits = validR.filter((r) => r.visitDone).length;
 	rows.push({
 		height: 28,
 		cells: [
@@ -19983,6 +20148,11 @@ function buildSummarySheet(brokerRows, reqRows) {
 				num: true
 			},
 			{
+				v: totVisits,
+				s: 17,
+				num: true
+			},
+			{
 				v: uniqueExc,
 				s: 17,
 				num: true
@@ -20013,6 +20183,7 @@ function buildSummarySheet(brokerRows, reqRows) {
 			17,
 			16,
 			17,
+			14,
 			14,
 			14,
 			11,
@@ -21488,10 +21659,11 @@ function findMatchingBrokers(all, query) {
 		...similar
 	];
 }
-var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registeredBrokers, selectedEmployeeFilter, teamMembers, canUndo, undoCount, dirtyCount, focusPickerRowId, onClearFocusPicker, onEmployeeFilterChange, onUpdateField, onFlushRow, onSelectBrokerFromList, onUnregisteredBroker, onOpenDetailsModal, onCloseRequest, onReopenRequest, onDeleteRow, onDiscardDraft, onAddRow, onUndo, onSyncAll, onRefresh }) => {
+var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registeredBrokers, selectedEmployeeFilter, teamMembers, canUndo, undoCount, dirtyCount, focusPickerRowId, onClearFocusPicker, onEmployeeFilterChange, onUpdateField, onFlushRow, onSelectBrokerFromList, onUnregisteredBroker, onOpenDetailsModal, onOpenVisitModal, onCloseRequest, onReopenRequest, onDeleteRow, onDiscardDraft, onAddRow, onUndo, onSyncAll, onRefresh }) => {
 	const [search, setSearch] = (0, import_react.useState)("");
 	const [ageFilter, setAgeFilter] = (0, import_react.useState)("all");
 	const [statusFilter, setStatusFilter] = (0, import_react.useState)("all");
+	const [visitOnly, setVisitOnly] = (0, import_react.useState)(false);
 	const [openDropdownRowId, setOpenDropdownRowId] = (0, import_react.useState)(null);
 	const [dropdownShowAll, setDropdownShowAll] = (0, import_react.useState)(false);
 	const [dropdownRect, setDropdownRect] = (0, import_react.useState)(null);
@@ -21499,7 +21671,7 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 	const inputRefs = (0, import_react.useRef)({});
 	const dropdownRef = (0, import_react.useRef)(null);
 	const isAdminLike = role !== "employee";
-	const totalCols = isAdminLike ? 10 : 9;
+	const totalCols = isAdminLike ? 11 : 10;
 	const visibleRows = (0, import_react.useMemo)(() => {
 		const q = search.trim().toLowerCase();
 		const filtered = rows.filter((row) => {
@@ -21509,11 +21681,12 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 			const isClosed = row.reqStatus === "Closed";
 			if (statusFilter === "Open" && isClosed) return false;
 			if (statusFilter === "Closed" && !isClosed) return false;
+			if (visitOnly && !row.visitDone) return false;
 			const age = getAgeDays(row.reqDate);
 			if (ageFilter === "7d" && (isClosed || age <= 7)) return false;
 			if (ageFilter === "14d" && (isClosed || age <= 14)) return false;
 			if (!q) return true;
-			return row.company.toLowerCase().includes(q) || row.agentName.toLowerCase().includes(q) || row.phone.toLowerCase().includes(q) || row.reqType.toLowerCase().includes(q) || row.details.toLowerCase().includes(q) || row.employee.toLowerCase().includes(q) || (row.closeReason || "").toLowerCase().includes(q) || (row.closeNote || "").toLowerCase().includes(q);
+			return row.company.toLowerCase().includes(q) || row.agentName.toLowerCase().includes(q) || row.phone.toLowerCase().includes(q) || row.reqType.toLowerCase().includes(q) || row.details.toLowerCase().includes(q) || row.employee.toLowerCase().includes(q) || (row.closeReason || "").toLowerCase().includes(q) || (row.closeNote || "").toLowerCase().includes(q) || (row.visitDate || "").toLowerCase().includes(q) || (row.visitNote || "").toLowerCase().includes(q);
 		});
 		if (editingCompanyRowId) return filtered;
 		return groupRequestsByCompany(filtered);
@@ -21522,6 +21695,7 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 		isAdminLike,
 		selectedEmployeeFilter,
 		statusFilter,
+		visitOnly,
 		ageFilter,
 		search,
 		editingCompanyRowId
@@ -21540,6 +21714,7 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 		let total = 0;
 		let open = 0;
 		let closed = 0;
+		let visits = 0;
 		for (const r of rows) {
 			if (isAdminLike && selectedEmployeeFilter !== "__ALL__") {
 				if (r.employee.trim().toLowerCase() !== selectedEmployeeFilter.trim().toLowerCase()) continue;
@@ -21548,11 +21723,13 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 			total++;
 			if (r.reqStatus === "Closed") closed++;
 			else open++;
+			if (r.visitDone) visits++;
 		}
 		return {
 			total,
 			open,
-			closed
+			closed,
+			visits
 		};
 	}, [
 		rows,
@@ -21737,6 +21914,27 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 									en: item.en
 								})
 							}, item.id))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setVisitOnly((prev) => !prev),
+							className: `px-3 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${visitOnly ? "bg-emerald-700 text-white border-emerald-700 dark:bg-emerald-600 dark:border-emerald-500 shadow-xs" : "bg-slate-50 dark:bg-[#0B1220] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500"}`,
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "w-3.5 h-3.5" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+									lang,
+									ar: "فيست فقط",
+									en: "Visits Only"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-mono tabular-nums text-[11px] opacity-85",
+									children: [
+										"(",
+										statusTotals.visits,
+										")"
+									]
+								})
+							]
 						})
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -21893,6 +22091,15 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+									className: "px-2.5 py-3 font-bold text-center border-e border-white/10 whitespace-nowrap min-w-[145px]",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+										lang,
+										ar: "الفيست",
+										en: "Visit",
+										stack: true
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
 									className: "px-2.5 py-3 font-bold text-center whitespace-nowrap min-w-[155px]",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
 										lang,
@@ -21923,7 +22130,7 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 											className: "text-sm font-bold text-slate-800 dark:text-slate-100",
-											children: search || ageFilter !== "all" || statusFilter !== "all" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+											children: search || ageFilter !== "all" || statusFilter !== "all" || visitOnly ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
 												lang,
 												ar: "لا توجد طلبات بروكر مطابقة للبحث",
 												en: "No matching broker requests found"
@@ -21935,17 +22142,17 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 											className: "text-xs text-slate-500 dark:text-slate-400",
-											children: search || ageFilter !== "all" || statusFilter !== "all" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+											children: search || ageFilter !== "all" || statusFilter !== "all" || visitOnly ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
 												lang,
-												ar: "جرّب تغيير البحث أو حالة الريكوست أو التواريخ.",
-												en: "Try adjusting your search, status, or age filter."
+												ar: "جرّب تغيير البحث أو حالة الريكوست أو فلتر الفيست.",
+												en: "Try adjusting your search, status, visit, or age filter."
 											}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
 												lang,
 												ar: "أضف أول طلب بروكر وربطه بشركة بروكر مسجلة ليُحسب تلقائياً.",
 												en: "Log your first broker request linked to a registered broker."
 											})
 										}),
-										!readOnly && !search && ageFilter === "all" && statusFilter === "all" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										!readOnly && !search && ageFilter === "all" && statusFilter === "all" && !visitOnly && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
 											onClick: onAddRow,
 											className: "mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F1D36] dark:bg-[#C69C4B] text-white dark:text-[#0F1D36] text-xs font-bold cursor-pointer",
@@ -22176,6 +22383,51 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 											})
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+											className: "p-1.5 border-e border-slate-200/80 dark:border-slate-800 text-center",
+											children: row.visitDone ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												disabled: rowLocked,
+												onClick: () => onOpenVisitModal(row.rowId),
+												title: [
+													t(lang, "تم الفيست", "Visit Done"),
+													row.visitDate ? `(${row.visitDate})` : "",
+													row.visitNote ? `— ${row.visitNote}` : ""
+												].filter(Boolean).join(" "),
+												className: "w-full px-2 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/45 dark:hover:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/80 text-emerald-800 dark:text-emerald-300 transition-colors cursor-pointer disabled:cursor-default disabled:opacity-90 flex flex-col items-center gap-0.5",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+														className: "inline-flex items-center gap-1 text-[11px] font-extrabold",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "w-3 h-3 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+															lang,
+															ar: "تم الفيست",
+															en: "Visited"
+														})]
+													}),
+													row.visitDate && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "text-[10px] font-mono tabular-nums font-bold text-emerald-700/90 dark:text-emerald-400",
+														dir: "ltr",
+														children: row.visitDate
+													}),
+													row.visitNote && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "text-[10px] font-medium text-emerald-900/80 dark:text-emerald-200/80 truncate max-w-[130px]",
+														children: row.visitNote
+													})
+												]
+											}) : !rowLocked && isComplete ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => onOpenVisitModal(row.rowId),
+												className: "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-slate-100 hover:bg-emerald-700 hover:text-white dark:bg-slate-800 dark:hover:bg-emerald-600 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+													lang,
+													ar: "تسجيل فيست",
+													en: "Log Visit"
+												})]
+											}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[11px] text-slate-400",
+												children: "—"
+											})
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
 											className: "p-1.5 text-center",
 											children: isClosed ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 												className: "space-y-1",
@@ -22292,6 +22544,18 @@ var RequestTable = ({ lang, role, canDelete, readOnly, loading, rows, registered
 								children: "·"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-mono tabular-nums text-teal-700 dark:text-teal-400 font-bold",
+								children: [
+									t(lang, "فيست:", "Visits:"),
+									" ",
+									statusTotals.visits
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: "·"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								className: "font-mono tabular-nums",
 								children: [
 									t(lang, "المعروض:", "Showing:"),
@@ -22351,15 +22615,19 @@ function buildEmployeeReportData(employeeName, allBrokers, allReqs) {
 	const empReqs = allReqs.filter((r) => r.employee.trim().toLowerCase() === empLow && isRequestComplete(r));
 	const openRequests = empReqs.filter((r) => r.reqStatus !== "Closed").length;
 	const closedRequests = empReqs.filter((r) => r.reqStatus === "Closed").length;
+	const totalVisits = empReqs.filter((r) => r.visitDone).length;
 	const reqCountByBroker = /* @__PURE__ */ new Map();
+	const visitCountByBroker = /* @__PURE__ */ new Map();
 	for (const r of empReqs) {
 		const key = r.company.trim().toLowerCase();
 		if (!key) continue;
 		reqCountByBroker.set(key, (reqCountByBroker.get(key) || 0) + 1);
+		if (r.visitDone) visitCountByBroker.set(key, (visitCountByBroker.get(key) || 0) + 1);
 	}
 	const brokers = empBrokers.map((b) => {
 		const key = b.prokerName.trim().toLowerCase();
 		const counted = reqCountByBroker.get(key) || 0;
+		const visits = visitCountByBroker.get(key) || 0;
 		const sharedWith = Boolean((b.sharedEmployee || "").trim()) ? b.employee.trim().toLowerCase() === empLow ? b.sharedEmployee.trim() : b.employee.trim() : void 0;
 		return {
 			name: b.prokerName.trim(),
@@ -22367,7 +22635,8 @@ function buildEmployeeReportData(employeeName, allBrokers, allReqs) {
 			rating: b.rating || "",
 			oriCount: Number(b.oriCount || 0),
 			wsCount: Number(b.wsCount || 0),
-			reqCount: counted
+			reqCount: counted,
+			visitCount: visits
 		};
 	});
 	return {
@@ -22379,6 +22648,7 @@ function buildEmployeeReportData(employeeName, allBrokers, allReqs) {
 		totalRequests: empReqs.length,
 		openRequests,
 		closedRequests,
+		totalVisits,
 		ratings: {
 			excellent: brokers.filter((b) => b.rating === "ممتاز").length,
 			good: brokers.filter((b) => b.rating === "جيد").length,
@@ -22418,11 +22688,11 @@ function ratingRowStyle(rating) {
 }
 function exportEmployeePdfReport(data) {
 	const dateLabel = todayStr();
-	const maxKpi = Math.max(1, data.totalCompanies, data.totalOrientations, data.totalWorkshops, data.totalRequests);
+	const maxKpi = Math.max(1, data.totalCompanies, data.totalOrientations, data.totalWorkshops, data.totalRequests, data.totalVisits);
 	const barPct = (v) => Math.max(v > 0 ? 10 : 2, Math.round(v / maxKpi * 100));
 	const topBrokersByReq = [...data.brokers].sort((a, b) => b.reqCount - a.reqCount || b.oriCount - a.oriCount).slice(0, 5);
 	const maxTopReq = Math.max(1, ...topBrokersByReq.map((b) => b.reqCount));
-	const rowsHtml = data.brokers.length === 0 ? `<tr><td colspan="6" style="text-align:center;padding:24px;color:#64748B;">لا توجد شركات بروكر مسجلة لهذا الموظف حالياً</td></tr>` : data.brokers.map((b, i) => {
+	const rowsHtml = data.brokers.length === 0 ? `<tr><td colspan="7" style="text-align:center;padding:24px;color:#64748B;">لا توجد شركات بروكر مسجلة لهذا الموظف حالياً</td></tr>` : data.brokers.map((b, i) => {
 		const st = ratingRowStyle(b.rating);
 		const sharedNote = b.sharedWith ? `<div style="font-size:9.5px;color:#9A742B;font-weight:700;margin-top:2px;">مشترك مع: ${escapeHtml(b.sharedWith)}</div>` : "";
 		return `
@@ -22433,6 +22703,7 @@ function exportEmployeePdfReport(data) {
               <td class="num" style="font-weight:700;color:#065F46;">${b.oriCount}</td>
               <td class="num" style="font-weight:700;color:#0369A1;">${b.wsCount}</td>
               <td class="num" style="font-weight:800;color:#92400E;">${b.reqCount}</td>
+              <td class="num" style="font-weight:800;color:#0F766E;">${b.visitCount}</td>
             </tr>`;
 	}).join("");
 	const topBrokersHtml = topBrokersByReq.length === 0 ? `<div style="font-size:11px;color:#64748B;text-align:center;padding:12px 0;">لا توجد شركات للعرض</div>` : topBrokersByReq.map((b) => {
@@ -22687,7 +22958,7 @@ function exportEmployeePdfReport(data) {
       <div class="kpi">
         <div class="kpi-label">مجموع الريكوستات</div>
         <div class="kpi-num" style="color:#B45309;">${data.totalRequests}</div>
-        <div class="kpi-sub">شغّال: ${data.openRequests} · مقفول: ${data.closedRequests}</div>
+        <div class="kpi-sub">شغّال: ${data.openRequests} · مقفول: ${data.closedRequests} · فيست: ${data.totalVisits}</div>
       </div>
     </div>
 
@@ -22714,6 +22985,11 @@ function exportEmployeePdfReport(data) {
           <div class="mini-track"><div class="mini-fill" style="width:${barPct(data.totalRequests)}%;background:#C69C4B;"></div></div>
           <div class="mini-val">${data.totalRequests}</div>
         </div>
+        <div class="mini-row">
+          <div class="mini-label">الفيستات</div>
+          <div class="mini-track"><div class="mini-fill" style="width:${barPct(data.totalVisits)}%;background:#0D9488;"></div></div>
+          <div class="mini-val">${data.totalVisits}</div>
+        </div>
         <div class="rating-strip">
           <span style="color:#065F46;">ممتاز: ${data.ratings.excellent}</span>
           <span style="color:#075985;">جيد: ${data.ratings.good}</span>
@@ -22736,12 +23012,13 @@ function exportEmployeePdfReport(data) {
     <table>
       <thead>
         <tr>
-          <th style="width:42px;">#</th>
+          <th style="width:36px;">#</th>
           <th class="right">اسم شركة البروكر</th>
-          <th style="width:86px;">التقييم</th>
-          <th style="width:115px;">عدد الأورينتيشن</th>
-          <th style="width:110px;">عدد الورك شوب</th>
-          <th style="width:125px;">عدد الريكوستات</th>
+          <th style="width:76px;">التقييم</th>
+          <th style="width:94px;">الأورينتيشن</th>
+          <th style="width:88px;">الورك شوب</th>
+          <th style="width:94px;">الريكوستات</th>
+          <th style="width:82px;">الفيستات</th>
         </tr>
       </thead>
       <tbody>
@@ -22755,6 +23032,7 @@ function exportEmployeePdfReport(data) {
           <td class="num">${data.totalOrientations}</td>
           <td class="num">${data.totalWorkshops}</td>
           <td class="num">${data.totalRequests}</td>
+          <td class="num">${data.totalVisits}</td>
         </tr>
       </tfoot>
     </table>
@@ -22764,6 +23042,7 @@ function exportEmployeePdfReport(data) {
       <span>نزل أورينتيشن: <strong>${data.totalOrientations}</strong></span>
       <span>نزل ورك شوب: <strong>${data.totalWorkshops}</strong></span>
       <span>الريكوستات: <strong>${data.totalRequests}</strong> (شغّال ${data.openRequests} / مقفول ${data.closedRequests})</span>
+      <span>الفيستات: <strong>${data.totalVisits}</strong></span>
     </div>
 
     <div class="footer">
@@ -22808,6 +23087,7 @@ function computeStats(bList, rList) {
 	const validR = rList.filter((r) => isRequestComplete(r));
 	const openReq = validR.filter((r) => r.reqStatus !== "Closed").length;
 	const closedReq = validR.filter((r) => r.reqStatus === "Closed").length;
+	const visitCount = validR.filter((r) => r.visitDone).length;
 	const overdueReq = validR.filter((r) => {
 		if (r.reqStatus === "Closed" || !r.reqDate) return false;
 		const ts = new Date(r.reqDate).getTime();
@@ -22832,6 +23112,7 @@ function computeStats(bList, rList) {
 		reqCount: validR.length,
 		openReq,
 		closedReq,
+		visitCount,
 		overdueReq,
 		ratings: {
 			excellent: validB.filter((r) => r.rating === "ممتاز").length,
@@ -22997,6 +23278,7 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 			if (metric === "ori") return item.oriTotal;
 			if (metric === "ws") return item.wsTotal;
 			if (metric === "req") return item.reqCount;
+			if (metric === "visits") return item.visitCount;
 			return item.brokersCount;
 		};
 		return list.sort((a, b) => getVal(b) - getVal(a));
@@ -23011,6 +23293,7 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 		if (metric === "ori") return item.oriTotal;
 		if (metric === "ws") return item.wsTotal;
 		if (metric === "req") return item.reqCount;
+		if (metric === "visits") return item.visitCount;
 		return item.brokersCount;
 	};
 	const maxMetricVal = (0, import_react.useMemo)(() => {
@@ -23285,6 +23568,15 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 											" ",
 											summary.closedReq
 										] }),
+										" · ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "text-teal-700 dark:text-teal-400",
+											children: [
+												t(lang, "فيست:", "Visits:"),
+												" ",
+												summary.visitCount
+											]
+										}),
 										summary.overdueReq > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [" · ", /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "text-red-600 dark:text-red-400",
 											children: [
@@ -23372,7 +23664,7 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 								en: "Click any team bar to open their brokers"
 							})
 						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "flex items-center bg-slate-100 dark:bg-[#0B1220] p-0.5 rounded-lg border border-slate-200 dark:border-slate-800",
+							className: "flex flex-wrap items-center bg-slate-100 dark:bg-[#0B1220] p-0.5 rounded-lg border border-slate-200 dark:border-slate-800",
 							children: [
 								{
 									id: "brokers",
@@ -23393,6 +23685,11 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 									id: "req",
 									ar: "طلبات البروكر",
 									en: "Requests"
+								},
+								{
+									id: "visits",
+									ar: "الفيستات",
+									en: "Visits"
 								}
 							].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
@@ -23494,7 +23791,15 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 												t(lang, "مقفول", "C"),
 												" ",
 												item.closedReq,
-												")"
+												") · ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "text-teal-700 dark:text-teal-400 font-bold",
+													children: [
+														t(lang, "فيست", "V"),
+														": ",
+														item.visitCount
+													]
+												})
 											]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "inline-flex items-center gap-1",
@@ -23947,7 +24252,11 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 													" · ",
 													t(lang, "مقفول", "Closed"),
 													": ",
-													previewReportData.closedRequests
+													previewReportData.closedRequests,
+													" · ",
+													t(lang, "فيست", "Visits"),
+													": ",
+													previewReportData.totalVisits
 												]
 											})
 										]
@@ -24005,9 +24314,14 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 										label: t(lang, "الريكوستات", "Requests"),
 										val: previewReportData.totalRequests,
 										color: "bg-[#C69C4B]"
+									},
+									{
+										label: t(lang, "الفيستات", "Visits"),
+										val: previewReportData.totalVisits,
+										color: "bg-teal-600"
 									}
 								].map((bar) => {
-									const maxV = Math.max(1, previewReportData.totalCompanies, previewReportData.totalOrientations, previewReportData.totalWorkshops, previewReportData.totalRequests);
+									const maxV = Math.max(1, previewReportData.totalCompanies, previewReportData.totalOrientations, previewReportData.totalWorkshops, previewReportData.totalRequests, previewReportData.totalVisits);
 									const w = Math.max(bar.val > 0 ? 8 : 2, Math.round(bar.val / maxV * 100));
 									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center gap-3 text-xs",
@@ -24084,13 +24398,21 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 															ar: "عدد الريكوستات",
 															en: "Requests"
 														})
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+														className: "px-3 py-2.5 text-center",
+														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+															lang,
+															ar: "الفيستات",
+															en: "Visits"
+														})
 													})
 												] })
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", {
 												className: "divide-y divide-slate-200 dark:divide-slate-800",
 												children: previewReportData.brokers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-													colSpan: 6,
+													colSpan: 7,
 													className: "px-4 py-8 text-center text-slate-500",
 													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
 														lang,
@@ -24130,6 +24452,10 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
 															className: "px-3 py-2.5 text-center font-mono font-extrabold text-amber-700 dark:text-amber-400",
 															children: b.reqCount
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+															className: "px-3 py-2.5 text-center font-mono font-extrabold text-teal-700 dark:text-teal-400",
+															children: b.visitCount
 														})
 													]
 												}, `${b.name}_${i}`))
@@ -24162,6 +24488,10 @@ var PerformanceView = ({ lang, role, canOpenBrokers, canExportExcel, currentUser
 														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
 															className: "px-3 py-3 text-center font-mono",
 															children: previewReportData.totalRequests
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+															className: "px-3 py-3 text-center font-mono",
+															children: previewReportData.totalVisits
 														})
 													]
 												})
@@ -25372,6 +25702,9 @@ async function parseAndValidateBackupFile(file) {
 		closeNote: String(r.closeNote || "").trim(),
 		closedAt: String(r.closedAt || "").trim(),
 		closedBy: String(r.closedBy || "").trim(),
+		visitDone: normalizeVisitDone(r.visitDone),
+		visitDate: normalizeDateValue(r.visitDate),
+		visitNote: String(r.visitNote || "").trim(),
 		dirty: true,
 		synced: false
 	})).filter((r) => r.company.length > 0 || r.agentName.length > 0 || r.details.length > 0);
@@ -25914,15 +26247,15 @@ var SheetSettingsView = ({ lang, webAppUrl, adminDisplayName, brokerRows, reqRow
 							className: "text-sm font-extrabold text-[#111B2E] dark:text-white",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
 								lang,
-								ar: "كود Google Apps Script المركزي (الإصدار المحدّث v5)",
-								en: "Central Google Apps Script Code (v5)"
+								ar: "كود Google Apps Script المركزي (الإصدار المحدّث v6)",
+								en: "Central Google Apps Script Code (v6)"
 							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-xs text-slate-500 dark:text-slate-400",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
 								lang,
-								ar: "يدعم لوكيشن الشركة وتاريخ الاستلام التلقائي والشركات المشتركة وغلق الريكوستات وسجل تعديلات الأدمن — متوافق 100% مع بياناتك الحالية بدون أي فقدان.",
-								en: "Supports company location, auto received date, shared companies, request closing & Sub-Admin Audit Log — 100% backward compatible."
+								ar: "يدعم تسجيل الفيست (المعاينة) للريكوستات، لوكيشن الشركة، تاريخ الاستلام التلقائي، الشركات المشتركة، غلق الريكوستات، وسجل تعديلات الأدمن — متوافق 100% مع بياناتك الحالية.",
+								en: "Supports request Visits, company location, auto received date, shared companies, request closing & Sub-Admin Audit Log — 100% backward compatible."
 							})
 						})] })]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -25958,7 +26291,7 @@ var SheetSettingsView = ({ lang, webAppUrl, adminDisplayName, brokerRows, reqRow
 				}), showCode && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
 					dir: "ltr",
 					className: "p-4 rounded-xl bg-slate-950 text-slate-100 text-[11.5px] font-mono leading-relaxed overflow-x-auto max-h-96 border border-slate-800",
-					children: "// Proker — Broker & Request Tracker Central Google Apps Script (v5 — Backward-Compatible Location, Received Date, Shared Brokers, Request Closing & Sub-Admin AuditLog)\nfunction doGet(e) {\n  const action = (e && e.parameter && e.parameter.action) || 'read';\n  const reqEmp = String((e && e.parameter && e.parameter.employee) || '').trim();\n  const reqSession = String((e && e.parameter && e.parameter.sessionId) || '').trim();\n  const isAdmin = String((e && e.parameter && e.parameter.role) || '').trim() === 'admin';\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n\n  if (!isAdmin && reqEmp) {\n    const check = checkEmployeeAccessAndSession_(ss, reqEmp, reqSession, false);\n    const accessListNow = readAccessList_(ss);\n    if (check.state === 'Blocked') {\n      return jsonOut_({ ok: false, blocked: true, access: accessListNow, error: 'تم إيقاف صلاحية هذا الحساب من الإدارة' });\n    }\n    if (check.state === 'Unregistered') {\n      return jsonOut_({ ok: false, unregistered: true, access: accessListNow, error: 'هذا الاسم غير مسجل في الصفحة الأساسية' });\n    }\n    if (check.state === 'InUse') {\n      return jsonOut_({ ok: false, inUse: true, access: accessListNow, error: 'هذا الاسم مستخدم بالفعل في جلسة نشطة أخرى' });\n    }\n  }\n\n  if (action === 'read') {\n    const brokerRows = readSheetRows_(ss, 'Broker');\n    const requestRows = readSheetRows_(ss, 'Request');\n    const accessList = readAccessList_(ss);\n    const adminsList = isAdmin ? readAdminsList_(ss) : [];\n    const auditLog = isAdmin ? readAuditLog_(ss) : [];\n    return jsonOut_({ ok: true, broker: brokerRows, request: requestRows, access: accessList, admins: adminsList, auditLog: auditLog });\n  }\n\n  return jsonOut_({ ok: true, message: 'Proker Central Web App Active (v5)' });\n}\n\nfunction doPost(e) {\n  try {\n    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';\n    const payload = JSON.parse(raw);\n    const action = String(payload.action || 'upsert').trim();\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n\n    if (action === 'appendAudit') {\n      appendAuditLogEntry_(ss, payload.entry || {});\n      return jsonOut_({ ok: true, verified: true });\n    }\n\n    if (action === 'adminLogin') {\n      return jsonOut_(loginSubAdmin_(ss, payload.username, payload.password));\n    }\n\n    if (action === 'saveAdmin') {\n      saveSubAdmin_(ss, payload.username, payload.password, payload.status, payload.permissions);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'deleteAdmin') {\n      deleteSubAdmin_(ss, payload.username);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'deleteEmployee') {\n      deleteEmployeeFromAccess_(ss, payload.employee);\n      return jsonOut_({ ok: true, verified: true });\n    }\n\n    if (action === 'restoreBackup') {\n      const result = restoreFullBackup_(ss, payload);\n      return jsonOut_(result);\n    }\n\n    if (action === 'setAccess') {\n      const targetEmp = String(payload.employee || '').trim();\n      const status = String(payload.status || 'Active').trim();\n      const clearSession = Boolean(payload.clearSession);\n      const pass = payload.password !== undefined ? String(payload.password) : null;\n      setEmployeeAccessStatus_(ss, targetEmp, status, clearSession, pass);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'setPassword') {\n      const targetEmp = String(payload.employee || '').trim();\n      const newPass = String(payload.password || '');\n      const stP = String(payload.status || '').trim();\n      setEmployeePassword_(ss, targetEmp, newPass, stP);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'login') {\n      const targetEmp = String(payload.employee || '').trim();\n      const pass = String(payload.password || '');\n      const sessionId = String(payload.sessionId || '').trim();\n      const shL = ensureAccessSheet_(ss);\n      const lastL = shL.getLastRow();\n      if (lastL < 2) return jsonOut_({ ok: false, state: 'Unregistered' });\n      const rowsL = shL.getRange(2, 1, lastL - 1, Math.max(5, shL.getLastColumn())).getValues();\n      for (let i = 0; i < rowsL.length; i++) {\n        if (String(rowsL[i][0] || '').trim().toLowerCase() === targetEmp.toLowerCase()) {\n          const stL = String(rowsL[i][1] || 'Active').trim().toLowerCase();\n          if (stL === 'blocked' || stL === 'inactive' || stL === 'no' || stL === 'موقوف' || stL === 'محظور') {\n            return jsonOut_({ ok: false, state: 'Blocked' });\n          }\n          const storedPass = String(rowsL[i][4] || '');\n          if (!storedPass) return jsonOut_({ ok: false, state: 'NoPassword' });\n          if (storedPass !== pass) return jsonOut_({ ok: false, state: 'WrongPassword' });\n          if (sessionId) {\n            shL.getRange(i + 2, 3, 1, 2).setValues([[sessionId, new Date().toISOString()]]);\n          }\n          const stateOut = (stL === 'paused' || stL === 'موقوف مؤقتا' || stL === 'موقوف مؤقتاً') ? 'Paused' : 'Active';\n          return jsonOut_({ ok: true, state: stateOut });\n        }\n      }\n      return jsonOut_({ ok: false, state: 'Unregistered' });\n    }\n\n    if (action === 'deleteRow') {\n      const dSheet = payload.sheet === 'Request' ? 'Request' : 'Broker';\n      const shD = ss.getSheetByName(dSheet);\n      const dId = String(payload.rowId || '').trim();\n      const dRowNum = Number(payload.sheetRow || 0);\n      const idCol = dSheet === 'Broker' ? 16 : 10;\n      if (shD && shD.getLastRow() >= 2) {\n        if (dId) {\n          const ids = shD.getRange(2, idCol, shD.getLastRow() - 1, 1).getValues();\n          for (let i = 0; i < ids.length; i++) {\n            if (String(ids[i][0] || '').trim() === dId) {\n              shD.deleteRow(i + 2);\n              return jsonOut_({ ok: true });\n            }\n          }\n        }\n        if (dRowNum >= 2 && dRowNum <= shD.getLastRow()) {\n          shD.deleteRow(dRowNum);\n        }\n      }\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'renameEmployee') {\n      const oldName = String(payload.oldEmployee || '').trim();\n      const newName = String(payload.newEmployee || '').trim();\n      if (oldName && newName) renameEmployeeEverywhere_(ss, oldName, newName);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'reassignBroker') {\n      const brokerName = String(payload.brokerName || '').trim();\n      const targetEmp = String(payload.targetEmployee || '').trim();\n      const fromEmp = String(payload.fromEmployee || '').trim();\n      if (brokerName && targetEmp) reassignBrokerToEmployee_(ss, brokerName, fromEmp, targetEmp);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'claimSession') {\n      const targetEmp = String(payload.employee || '').trim();\n      const sessionId = String(payload.sessionId || '').trim();\n      return jsonOut_(checkEmployeeAccessAndSession_(ss, targetEmp, sessionId, true));\n    }\n\n    const sheetName = payload.sheet === 'Request' ? 'Request' : 'Broker';\n    const row = payload.row || {};\n    const employee = String(payload.employee || row.employee || '').trim();\n    const sessionId = String(payload.sessionId || '').trim();\n    const isAdmin = String(payload.role || '').trim() === 'admin';\n\n    if (!isAdmin && employee) {\n      const check = checkEmployeeAccessAndSession_(ss, employee, sessionId, true);\n      if (check.state === 'Blocked') return jsonOut_({ ok: false, blocked: true, error: 'Account blocked' });\n      if (check.state === 'Unregistered') return jsonOut_({ ok: false, unregistered: true, error: 'Account unregistered' });\n      if (check.state === 'InUse') return jsonOut_({ ok: false, inUse: true, error: 'Session in use' });\n    }\n\n    const rowId = String(row.rowId || '').trim();\n    const sh = ensureSheetWithHeaders_(ss, sheetName);\n\n    if (sheetName === 'Broker') {\n      const values = [\n        employee,\n        row.prokerName || '',\n        row.role || '',\n        row.phone || '',\n        Number(row.salesCount || 0),\n        row.oriDate || '',\n        row.oriStatus || 'لا',\n        Number(row.oriCount || 0),\n        row.wsStatus || 'لا',\n        Number(row.wsCount || 0),\n        row.rating || '',\n        Number(row.reqCount || 0),\n        row.noteDate || '',\n        row.notes || '',\n        JSON.stringify(row.notesHistory || []),\n        rowId,\n        String(row.sharedEmployee || '').trim(),\n        String(row.location || '').trim(),\n        String(row.createdAt || '').trim()\n      ];\n      upsertRowByIdOrIndex_(sh, rowId, 16, row.sheetRow, values);\n    } else {\n      const values = [\n        employee,\n        row.company || '',\n        row.agentName || '',\n        row.phone || '',\n        row.reqDate || '',\n        row.reqType || '',\n        row.editDate || '',\n        row.details || '',\n        JSON.stringify(row.detailsHistory || []),\n        rowId,\n        row.reqStatus === 'Closed' ? 'Closed' : 'Open',\n        String(row.closeReason || '').trim(),\n        String(row.closeNote || '').trim(),\n        String(row.closedAt || '').trim(),\n        String(row.closedBy || '').trim()\n      ];\n      upsertRowByIdOrIndex_(sh, rowId, 10, row.sheetRow, values);\n    }\n\n    return jsonOut_({ ok: true, verified: true, ts: new Date().toISOString() });\n  } catch (err) {\n    return jsonOut_({ ok: false, error: String(err) });\n  }\n}\n\nfunction restoreFullBackup_(ss, payload) {\n  const brokers = Array.isArray(payload.brokers) ? payload.brokers : [];\n  const requests = Array.isArray(payload.requests) ? payload.requests : [];\n  const access = Array.isArray(payload.access) ? payload.access : [];\n  const subAdmins = Array.isArray(payload.subAdmins) ? payload.subAdmins : [];\n\n  // 1. Restore Broker sheet\n  const shB = ensureSheetWithHeaders_(ss, 'Broker');\n  if (shB.getLastRow() > 1) {\n    shB.getRange(2, 1, shB.getLastRow() - 1, Math.max(19, shB.getLastColumn())).clearContent();\n  }\n  const brokerValues = brokers\n    .filter(b => b && String(b.prokerName || '').trim())\n    .map(b => [\n      String(b.employee || '').trim(),\n      String(b.prokerName || '').trim(),\n      String(b.role || ''),\n      String(b.phone || ''),\n      Number(b.salesCount || 0),\n      String(b.oriDate || ''),\n      String(b.oriStatus || 'لا'),\n      Number(b.oriCount || 0),\n      String(b.wsStatus || 'لا'),\n      Number(b.wsCount || 0),\n      String(b.rating || ''),\n      Number(b.reqCount || 0),\n      String(b.noteDate || ''),\n      String(b.notes || ''),\n      JSON.stringify(b.notesHistory || []),\n      String(b.rowId || ''),\n      String(b.sharedEmployee || '').trim(),\n      String(b.location || '').trim(),\n      String(b.createdAt || '').trim()\n    ]);\n  if (brokerValues.length > 0) {\n    shB.getRange(2, 1, brokerValues.length, 19).setValues(brokerValues);\n  }\n\n  // 2. Restore Request sheet\n  const shR = ensureSheetWithHeaders_(ss, 'Request');\n  if (shR.getLastRow() > 1) {\n    shR.getRange(2, 1, shR.getLastRow() - 1, Math.max(15, shR.getLastColumn())).clearContent();\n  }\n  const reqValues = requests\n    .filter(r => r && (String(r.company || '').trim() || String(r.agentName || '').trim() || String(r.details || '').trim()))\n    .map(r => [\n      String(r.employee || '').trim(),\n      String(r.company || '').trim(),\n      String(r.agentName || '').trim(),\n      String(r.phone || ''),\n      String(r.reqDate || ''),\n      String(r.reqType || ''),\n      String(r.editDate || ''),\n      String(r.details || ''),\n      JSON.stringify(r.detailsHistory || []),\n      String(r.rowId || ''),\n      r.reqStatus === 'Closed' ? 'Closed' : 'Open',\n      String(r.closeReason || '').trim(),\n      String(r.closeNote || '').trim(),\n      String(r.closedAt || '').trim(),\n      String(r.closedBy || '').trim()\n    ]);\n  if (reqValues.length > 0) {\n    shR.getRange(2, 1, reqValues.length, 15).setValues(reqValues);\n  }\n\n  // 3. Restore Access sheet (preserving existing passwords where employee names match)\n  if (access.length > 0) {\n    const shA = ensureAccessSheet_(ss);\n    const existingPassMap = {};\n    if (shA.getLastRow() >= 2) {\n      const prevRows = shA.getRange(2, 1, shA.getLastRow() - 1, Math.max(5, shA.getLastColumn())).getValues();\n      prevRows.forEach(r => {\n        const k = String(r[0] || '').trim().toLowerCase();\n        if (k) existingPassMap[k] = String(r[4] || '');\n      });\n      shA.getRange(2, 1, shA.getLastRow() - 1, Math.max(5, shA.getLastColumn())).clearContent();\n    }\n    const accValues = access\n      .filter(a => a && String(a.employee || '').trim())\n      .map(a => {\n        const name = String(a.employee || '').trim();\n        return [\n          name,\n          String(a.status || 'Active'),\n          '',\n          String(a.updatedAt || new Date().toISOString()),\n          existingPassMap[name.toLowerCase()] || ''\n        ];\n      });\n    if (accValues.length > 0) {\n      shA.getRange(2, 1, accValues.length, 5).setValues(accValues);\n    }\n  }\n\n  // 4. Restore Admins sheet (preserving existing passwords where usernames match)\n  if (subAdmins.length > 0) {\n    const shAdm = ensureAdminsSheet_(ss);\n    const existingAdmPass = {};\n    if (shAdm.getLastRow() >= 2) {\n      const prevAdm = shAdm.getRange(2, 1, shAdm.getLastRow() - 1, 5).getValues();\n      prevAdm.forEach(r => {\n        const k = String(r[0] || '').trim().toLowerCase();\n        if (k) existingAdmPass[k] = String(r[1] || '');\n      });\n      shAdm.getRange(2, 1, shAdm.getLastRow() - 1, 5).clearContent();\n    }\n    const admValues = subAdmins\n      .filter(a => a && String(a.username || '').trim())\n      .map(a => {\n        const u = String(a.username || '').trim();\n        return [\n          u,\n          existingAdmPass[u.toLowerCase()] || '',\n          String(a.status || 'Active'),\n          JSON.stringify(a.permissions || {}),\n          String(a.updatedAt || new Date().toISOString())\n        ];\n      });\n    if (admValues.length > 0) {\n      shAdm.getRange(2, 1, admValues.length, 5).setValues(admValues);\n    }\n  }\n\n  return {\n    ok: true,\n    verified: true,\n    restoredBrokers: brokerValues.length,\n    restoredRequests: reqValues.length\n  };\n}\n\nfunction jsonOut_(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction ensureAdminsSheet_(ss) {\n  let sh = ss.getSheetByName('Admins');\n  if (!sh) {\n    sh = ss.insertSheet('Admins');\n    sh.appendRow(['Username', 'Password', 'Status', 'PermissionsJson', 'UpdatedAt']);\n  } else if (sh.getLastRow() === 0) {\n    sh.appendRow(['Username', 'Password', 'Status', 'PermissionsJson', 'UpdatedAt']);\n  }\n  return sh;\n}\n\nfunction readAdminsList_(ss) {\n  const sh = ss.getSheetByName('Admins');\n  if (!sh || sh.getLastRow() < 2) return [];\n  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, Math.max(5, sh.getLastColumn())).getValues();\n  return rows.map(r => ({\n    username: String(r[0] || '').trim(),\n    status: String(r[2] || 'Active').trim(),\n    permissions: safeParseJson_(r[3], {}),\n    updatedAt: String(r[4] || '').trim()\n  })).filter(x => x.username);\n}\n\nfunction saveSubAdmin_(ss, username, password, status, permissions) {\n  const clean = String(username || '').trim();\n  if (!clean) return;\n  const sh = ensureAdminsSheet_(ss);\n  const nowStr = new Date().toISOString();\n  const permsJson = JSON.stringify(permissions || {});\n  const lastRow = sh.getLastRow();\n  if (lastRow >= 2) {\n    const rows = sh.getRange(2, 1, lastRow - 1, 5).getValues();\n    for (let i = 0; i < rows.length; i++) {\n      if (String(rows[i][0] || '').trim().toLowerCase() === clean.toLowerCase()) {\n        const nextPass = String(password || '').trim() ? String(password) : String(rows[i][1] || '');\n        sh.getRange(i + 2, 1, 1, 5).setValues([[clean, nextPass, status || 'Active', permsJson, nowStr]]);\n        return;\n      }\n    }\n  }\n  sh.appendRow([clean, String(password || ''), status || 'Active', permsJson, nowStr]);\n}\n\nfunction deleteSubAdmin_(ss, username) {\n  const clean = String(username || '').trim().toLowerCase();\n  const sh = ss.getSheetByName('Admins');\n  if (!sh || sh.getLastRow() < 2 || !clean) return;\n  const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();\n  for (let i = vals.length - 1; i >= 0; i--) {\n    if (String(vals[i][0] || '').trim().toLowerCase() === clean) {\n      sh.deleteRow(i + 2);\n    }\n  }\n}\n\nfunction loginSubAdmin_(ss, username, password) {\n  const clean = String(username || '').trim().toLowerCase();\n  const sh = ss.getSheetByName('Admins');\n  if (!sh || sh.getLastRow() < 2 || !clean) return { ok: false, state: 'NotFound' };\n  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues();\n  for (let i = 0; i < rows.length; i++) {\n    if (String(rows[i][0] || '').trim().toLowerCase() === clean) {\n      const st = String(rows[i][2] || 'Active').trim().toLowerCase();\n      if (st === 'blocked' || st === 'inactive' || st === 'موقوف') return { ok: false, state: 'Blocked' };\n      if (String(rows[i][1] || '') !== String(password || '')) return { ok: false, state: 'WrongPassword' };\n      return {\n        ok: true,\n        admin: {\n          username: String(rows[i][0] || '').trim(),\n          status: String(rows[i][2] || 'Active').trim(),\n          permissions: safeParseJson_(rows[i][3], {})\n        }\n      };\n    }\n  }\n  return { ok: false, state: 'NotFound' };\n}\n\nfunction deleteEmployeeFromAccess_(ss, empName) {\n  const clean = String(empName || '').trim().toLowerCase();\n  if (!clean) return;\n  ['Access', 'Broker', 'Request'].forEach(tabName => {\n    const sh = tabName === 'Access' ? ensureAccessSheet_(ss) : ss.getSheetByName(tabName);\n    if (!sh || sh.getLastRow() < 2) return;\n    const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();\n    for (let i = vals.length - 1; i >= 0; i--) {\n      if (String(vals[i][0] || '').trim().toLowerCase() === clean) {\n        sh.deleteRow(i + 2);\n      }\n    }\n    if (tabName === 'Broker' && sh.getLastRow() >= 2 && sh.getLastColumn() >= 17) {\n      const sharedVals = sh.getRange(2, 17, sh.getLastRow() - 1, 1).getValues();\n      for (let i = 0; i < sharedVals.length; i++) {\n        if (String(sharedVals[i][0] || '').trim().toLowerCase() === clean) {\n          sh.getRange(i + 2, 17).setValue('');\n        }\n      }\n    }\n  });\n}\n\nfunction ensureAuditSheet_(ss) {\n  let sh = ss.getSheetByName('AuditLog');\n  const headers = ['Log ID', 'Timestamp', 'Actor', 'Actor Role', 'Action', 'Sheet', 'Target', 'Details'];\n  if (!sh) {\n    sh = ss.insertSheet('AuditLog');\n    sh.appendRow(headers);\n  } else if (sh.getLastRow() === 0) {\n    sh.appendRow(headers);\n  }\n  return sh;\n}\n\nfunction appendAuditLogEntry_(ss, entry) {\n  const sh = ensureAuditSheet_(ss);\n  sh.appendRow([\n    String(entry.id || ('aud_' + Date.now())),\n    String(entry.timestamp || new Date().toISOString()),\n    String(entry.actor || ''),\n    String(entry.actorRole || 'subadmin'),\n    String(entry.action || ''),\n    String(entry.sheet || 'System'),\n    String(entry.target || ''),\n    String(entry.details || '')\n  ]);\n  // Keep latest 500 log rows so sheet stays fast\n  if (sh.getLastRow() > 505) {\n    sh.deleteRows(2, sh.getLastRow() - 501);\n  }\n}\n\nfunction readAuditLog_(ss) {\n  const sh = ss.getSheetByName('AuditLog');\n  if (!sh || sh.getLastRow() < 2) return [];\n  const total = sh.getLastRow() - 1;\n  const startRow = Math.max(2, sh.getLastRow() - 299);\n  const count = sh.getLastRow() - startRow + 1;\n  const rows = sh.getRange(startRow, 1, count, Math.max(8, sh.getLastColumn())).getValues();\n  return rows.map(r => ({\n    id: String(r[0] || ''),\n    timestamp: String(r[1] || ''),\n    actor: String(r[2] || ''),\n    actorRole: String(r[3] || 'subadmin'),\n    action: String(r[4] || ''),\n    sheet: String(r[5] || 'System'),\n    target: String(r[6] || ''),\n    details: String(r[7] || '')\n  })).filter(x => x.actor || x.action).reverse();\n}\n\nfunction ensureAccessSheet_(ss) {\n  let sh = ss.getSheetByName('Access');\n  if (!sh) {\n    sh = ss.insertSheet('Access');\n    sh.appendRow(['Employee', 'Status', 'SessionId', 'UpdatedAt', 'Password']);\n  } else if (sh.getLastRow() === 0) {\n    sh.appendRow(['Employee', 'Status', 'SessionId', 'UpdatedAt', 'Password']);\n  } else {\n    if (sh.getLastColumn() < 4) {\n      sh.getRange(1, 3, 1, 2).setValues([['SessionId', 'UpdatedAt']]);\n    }\n    if (sh.getLastColumn() < 5) {\n      sh.getRange(1, 5, 1, 1).setValues([['Password']]);\n    }\n  }\n  return sh;\n}\n\nfunction setEmployeePassword_(ss, empName, newPass, stP) {\n  const clean = String(empName || '').trim();\n  if (!clean) return;\n  const shP = ensureAccessSheet_(ss);\n  const lastP = shP.getLastRow();\n  const nowP = new Date().toISOString();\n  if (lastP >= 2) {\n    const rowsP = shP.getRange(2, 1, lastP - 1, 1).getValues();\n    for (let i = 0; i < rowsP.length; i++) {\n      if (String(rowsP[i][0] || '').trim().toLowerCase() === clean.toLowerCase()) {\n        shP.getRange(i + 2, 5, 1, 1).setValue(newPass);\n        if (stP) shP.getRange(i + 2, 2, 1, 1).setValue(stP);\n        shP.getRange(i + 2, 4, 1, 1).setValue(nowP);\n        return;\n      }\n    }\n  }\n  shP.appendRow([clean, stP || 'Active', '', nowP, newPass]);\n}\n\nfunction checkEmployeeAccessAndSession_(ss, empName, sessionId, bindIfFree) {\n  const clean = String(empName || '').trim();\n  if (!clean) return { ok: false, state: 'Unregistered' };\n  const sh = ensureAccessSheet_(ss);\n  const lastRow = sh.getLastRow();\n  const nowStr = new Date().toISOString();\n  if (lastRow >= 2) {\n    const rows = sh.getRange(2, 1, lastRow - 1, Math.max(5, sh.getLastColumn())).getValues();\n    for (let i = 0; i < rows.length; i++) {\n      if (String(rows[i][0] || '').trim().toLowerCase() === clean.toLowerCase()) {\n        const st = String(rows[i][1] || 'Active').trim().toLowerCase();\n        if (st === 'blocked' || st === 'inactive' || st === 'no' || st === 'موقوف' || st === 'محظور') {\n          return { ok: false, state: 'Blocked' };\n        }\n        const existingSess = String(rows[i][2] || '').trim();\n        const lastUpd = new Date(String(rows[i][3] || '')).getTime();\n        const staleMs = 15 * 60 * 1000;\n        const isExpired = !lastUpd || (Date.now() - lastUpd > staleMs);\n        if (existingSess && sessionId && existingSess !== sessionId && !isExpired) {\n          return { ok: false, state: 'InUse' };\n        }\n        if (bindIfFree && sessionId) {\n          sh.getRange(i + 2, 3, 1, 2).setValues([[sessionId, nowStr]]);\n        } else if (sessionId && existingSess === sessionId) {\n          sh.getRange(i + 2, 4, 1, 1).setValue(nowStr);\n        }\n        return { ok: true, state: (st === 'paused' || st === 'موقوف مؤقتا' || st === 'موقوف مؤقتاً') ? 'Paused' : 'Active' };\n      }\n    }\n  }\n  return { ok: false, state: 'Unregistered' };\n}\n\nfunction setEmployeeAccessStatus_(ss, empName, status, clearSession, password) {\n  const clean = String(empName || '').trim();\n  if (!clean) return;\n  const sh = ensureAccessSheet_(ss);\n  const lastRow = sh.getLastRow();\n  const nowStr = new Date().toISOString();\n  if (lastRow >= 2) {\n    const rows = sh.getRange(2, 1, lastRow - 1, Math.max(5, sh.getLastColumn())).getValues();\n    for (let i = 0; i < rows.length; i++) {\n      if (String(rows[i][0] || '').trim().toLowerCase() === clean.toLowerCase()) {\n        sh.getRange(i + 2, 2, 1, 1).setValue(status);\n        if (password !== null) {\n          sh.getRange(i + 2, 5, 1, 1).setValue(password);\n        }\n        if (clearSession || status.toLowerCase() === 'blocked') {\n          sh.getRange(i + 2, 3, 1, 2).setValues([['', nowStr]]);\n        } else {\n          sh.getRange(i + 2, 4, 1, 1).setValue(nowStr);\n        }\n        return;\n      }\n    }\n  }\n  sh.appendRow([clean, status, '', nowStr, password || '']);\n}\n\nfunction renameEmployeeEverywhere_(ss, oldName, newName) {\n  const shAcc = ensureAccessSheet_(ss);\n  const accLast = shAcc.getLastRow();\n  let foundInAccess = false;\n  if (accLast >= 2) {\n    const vals = shAcc.getRange(2, 1, accLast - 1, 1).getValues();\n    for (let i = 0; i < vals.length; i++) {\n      if (String(vals[i][0] || '').trim().toLowerCase() === oldName.toLowerCase()) {\n        shAcc.getRange(i + 2, 1).setValue(newName);\n        foundInAccess = true;\n      }\n    }\n  }\n  if (!foundInAccess) {\n    shAcc.appendRow([newName, 'Active', '', new Date().toISOString(), '']);\n  }\n  ['Broker', 'Request'].forEach(tab => {\n    const sh = ss.getSheetByName(tab);\n    if (sh && sh.getLastRow() >= 2) {\n      const empCol = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();\n      for (let i = 0; i < empCol.length; i++) {\n        if (String(empCol[i][0] || '').trim().toLowerCase() === oldName.toLowerCase()) {\n          sh.getRange(i + 2, 1).setValue(newName);\n        }\n      }\n      if (tab === 'Broker' && sh.getLastColumn() >= 17) {\n        const sharedCol = sh.getRange(2, 17, sh.getLastRow() - 1, 1).getValues();\n        for (let i = 0; i < sharedCol.length; i++) {\n          if (String(sharedCol[i][0] || '').trim().toLowerCase() === oldName.toLowerCase()) {\n            sh.getRange(i + 2, 17).setValue(newName);\n          }\n        }\n      }\n    }\n  });\n}\n\nfunction reassignBrokerToEmployee_(ss, brokerName, fromEmp, targetEmp) {\n  ['Broker', 'Request'].forEach(tab => {\n    const sh = ss.getSheetByName(tab);\n    if (sh && sh.getLastRow() >= 2) {\n      const data = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues();\n      for (let i = 0; i < data.length; i++) {\n        const rEmp = String(data[i][0] || '').trim().toLowerCase();\n        const rName = String(data[i][1] || '').trim().toLowerCase();\n        if (rName === brokerName.toLowerCase() && (!fromEmp || rEmp === fromEmp.toLowerCase())) {\n          sh.getRange(i + 2, 1).setValue(targetEmp);\n        }\n      }\n    }\n  });\n}\n\nfunction readAccessList_(ss) {\n  const sh = ensureAccessSheet_(ss);\n  if (sh.getLastRow() < 2) return [];\n  const cols = Math.max(5, sh.getLastColumn());\n  return sh.getRange(2, 1, sh.getLastRow() - 1, cols).getValues().map(r => ({\n    employee: String(r[0] || '').trim(),\n    status: String(r[1] || 'Active').trim(),\n    sessionId: String(r[2] || '').trim(),\n    updatedAt: String(r[3] || '').trim(),\n    hasPassword: String(r[4] || '').trim().length > 0\n  })).filter(x => x.employee);\n}\n\nfunction ensureSheetWithHeaders_(ss, name) {\n  let sh = ss.getSheetByName(name);\n  if (!sh) sh = ss.insertSheet(name);\n  const headers = name === 'Broker'\n    ? ['Employee','Broker Name','Role','Phone','Sales Count','Orientation Date','Orientation Status','Orientation Count','WorkShop Status','WorkShop Count','Company Rating','Request Count','Note Date','Latest Notes','Notes History','Row ID','Shared Employee','Location','Received Date']\n    : ['Employee','Broker Name','Agent Name','Agent Phone','Request Date','Request Type','Edit Date','Request Details','Details History','Row ID','Request Status','Close Reason','Close Note','Closed At','Closed By'];\n  if (sh.getLastRow() === 0) {\n    sh.appendRow(headers);\n  } else {\n    const existingCols = sh.getLastColumn();\n    if (existingCols < headers.length) {\n      const missing = headers.slice(existingCols);\n      sh.getRange(1, existingCols + 1, 1, missing.length).setValues([missing]);\n    }\n  }\n  return sh;\n}\n\nfunction upsertRowByIdOrIndex_(sh, rowId, idColIndex, sheetRow, values) {\n  const lastRow = sh.getLastRow();\n  if (rowId && lastRow >= 2) {\n    const ids = sh.getRange(2, idColIndex, lastRow - 1, 1).getValues();\n    for (let i = 0; i < ids.length; i++) {\n      if (String(ids[i][0] || '').trim() === rowId) {\n        sh.getRange(i + 2, 1, 1, values.length).setValues([values]);\n        return;\n      }\n    }\n  }\n  const empVal = String(values[0] || '').trim().toLowerCase();\n  const nameVal = String(values[1] || '').trim().toLowerCase();\n  if (idColIndex === 16 && nameVal && lastRow >= 2) {\n    const existing = sh.getRange(2, 1, lastRow - 1, 2).getValues();\n    for (let i = 0; i < existing.length; i++) {\n      const rEmp = String(existing[i][0] || '').trim().toLowerCase();\n      const rName = String(existing[i][1] || '').trim().toLowerCase();\n      if (rName === nameVal && (!empVal || !rEmp || rEmp === empVal)) {\n        sh.getRange(i + 2, 1, 1, values.length).setValues([values]);\n        return;\n      }\n    }\n  }\n  if (sheetRow && Number(sheetRow) >= 2 && Number(sheetRow) <= lastRow) {\n    sh.getRange(Number(sheetRow), 1, 1, values.length).setValues([values]);\n    return;\n  }\n  sh.appendRow(values);\n}\n\nfunction formatDateCell_(v) {\n  if (!v) return '';\n  if (v instanceof Date) {\n    return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');\n  }\n  return String(v);\n}\n\nfunction readSheetRows_(ss, name) {\n  const sh = ss.getSheetByName(name);\n  if (!sh || sh.getLastRow() < 2) return [];\n  const cols = Math.max(sh.getLastColumn(), name === 'Broker' ? 19 : 15);\n  const data = sh.getRange(2, 1, sh.getLastRow() - 1, cols).getValues();\n  if (name === 'Broker') {\n    return data.map((r, idx) => ({\n      sheetRow: idx + 2,\n      employee: String(r[0] || ''),\n      prokerName: String(r[1] || ''),\n      role: String(r[2] || ''),\n      phone: String(r[3] || ''),\n      salesCount: Number(r[4] || 0),\n      oriDate: formatDateCell_(r[5]),\n      oriStatus: String(r[6] || 'لا'),\n      oriCount: Number(r[7] || 0),\n      wsStatus: String(r[8] || 'لا'),\n      wsCount: Number(r[9] || 0),\n      rating: String(r[10] || ''),\n      reqCount: Number(r[11] || 0),\n      noteDate: formatDateCell_(r[12]),\n      notes: String(r[13] || ''),\n      notesHistory: safeParseJson_(r[14], []),\n      rowId: String(r[15] || ('b_sheet_' + (idx + 2))),\n      sharedEmployee: String(r[16] || ''),\n      location: String(r[17] || ''),\n      createdAt: formatDateCell_(r[18])\n    }));\n  }\n  return data.map((r, idx) => ({\n    sheetRow: idx + 2,\n    employee: String(r[0] || ''),\n    company: String(r[1] || ''),\n    agentName: String(r[2] || ''),\n    phone: String(r[3] || ''),\n    reqDate: formatDateCell_(r[4]),\n    reqType: String(r[5] || ''),\n    editDate: formatDateCell_(r[6]),\n    details: String(r[7] || ''),\n    detailsHistory: safeParseJson_(r[8], []),\n    rowId: String(r[9] || ('r_sheet_' + (idx + 2))),\n    reqStatus: String(r[10] || 'Open'),\n    closeReason: String(r[11] || ''),\n    closeNote: String(r[12] || ''),\n    closedAt: String(r[13] || ''),\n    closedBy: String(r[14] || '')\n  }));\n}\n\nfunction safeParseJson_(val, fallback) {\n  try {\n    if (!val) return fallback;\n    return typeof val === 'string' ? JSON.parse(val) : val;\n  } catch (e) {\n    return fallback;\n  }\n}"
+					children: "// Proker — Broker & Request Tracker Central Google Apps Script (v6 — Backward-Compatible Request Visits, Location, Received Date, Shared Brokers, Request Closing & Sub-Admin AuditLog)\nfunction doGet(e) {\n  const action = (e && e.parameter && e.parameter.action) || 'read';\n  const reqEmp = String((e && e.parameter && e.parameter.employee) || '').trim();\n  const reqSession = String((e && e.parameter && e.parameter.sessionId) || '').trim();\n  const isAdmin = String((e && e.parameter && e.parameter.role) || '').trim() === 'admin';\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n\n  if (!isAdmin && reqEmp) {\n    const check = checkEmployeeAccessAndSession_(ss, reqEmp, reqSession, false);\n    const accessListNow = readAccessList_(ss);\n    if (check.state === 'Blocked') {\n      return jsonOut_({ ok: false, blocked: true, access: accessListNow, error: 'تم إيقاف صلاحية هذا الحساب من الإدارة' });\n    }\n    if (check.state === 'Unregistered') {\n      return jsonOut_({ ok: false, unregistered: true, access: accessListNow, error: 'هذا الاسم غير مسجل في الصفحة الأساسية' });\n    }\n    if (check.state === 'InUse') {\n      return jsonOut_({ ok: false, inUse: true, access: accessListNow, error: 'هذا الاسم مستخدم بالفعل في جلسة نشطة أخرى' });\n    }\n  }\n\n  if (action === 'read') {\n    const brokerRows = readSheetRows_(ss, 'Broker');\n    const requestRows = readSheetRows_(ss, 'Request');\n    const accessList = readAccessList_(ss);\n    const adminsList = isAdmin ? readAdminsList_(ss) : [];\n    const auditLog = isAdmin ? readAuditLog_(ss) : [];\n    return jsonOut_({ ok: true, broker: brokerRows, request: requestRows, access: accessList, admins: adminsList, auditLog: auditLog });\n  }\n\n  return jsonOut_({ ok: true, message: 'Proker Central Web App Active (v6)' });\n}\n\nfunction doPost(e) {\n  try {\n    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';\n    const payload = JSON.parse(raw);\n    const action = String(payload.action || 'upsert').trim();\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n\n    if (action === 'appendAudit') {\n      appendAuditLogEntry_(ss, payload.entry || {});\n      return jsonOut_({ ok: true, verified: true });\n    }\n\n    if (action === 'adminLogin') {\n      return jsonOut_(loginSubAdmin_(ss, payload.username, payload.password));\n    }\n\n    if (action === 'saveAdmin') {\n      saveSubAdmin_(ss, payload.username, payload.password, payload.status, payload.permissions);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'deleteAdmin') {\n      deleteSubAdmin_(ss, payload.username);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'deleteEmployee') {\n      deleteEmployeeFromAccess_(ss, payload.employee);\n      return jsonOut_({ ok: true, verified: true });\n    }\n\n    if (action === 'restoreBackup') {\n      const result = restoreFullBackup_(ss, payload);\n      return jsonOut_(result);\n    }\n\n    if (action === 'setAccess') {\n      const targetEmp = String(payload.employee || '').trim();\n      const status = String(payload.status || 'Active').trim();\n      const clearSession = Boolean(payload.clearSession);\n      const pass = payload.password !== undefined ? String(payload.password) : null;\n      setEmployeeAccessStatus_(ss, targetEmp, status, clearSession, pass);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'setPassword') {\n      const targetEmp = String(payload.employee || '').trim();\n      const newPass = String(payload.password || '');\n      const stP = String(payload.status || '').trim();\n      setEmployeePassword_(ss, targetEmp, newPass, stP);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'login') {\n      const targetEmp = String(payload.employee || '').trim();\n      const pass = String(payload.password || '');\n      const sessionId = String(payload.sessionId || '').trim();\n      const shL = ensureAccessSheet_(ss);\n      const lastL = shL.getLastRow();\n      if (lastL < 2) return jsonOut_({ ok: false, state: 'Unregistered' });\n      const rowsL = shL.getRange(2, 1, lastL - 1, Math.max(5, shL.getLastColumn())).getValues();\n      for (let i = 0; i < rowsL.length; i++) {\n        if (String(rowsL[i][0] || '').trim().toLowerCase() === targetEmp.toLowerCase()) {\n          const stL = String(rowsL[i][1] || 'Active').trim().toLowerCase();\n          if (stL === 'blocked' || stL === 'inactive' || stL === 'no' || stL === 'موقوف' || stL === 'محظور') {\n            return jsonOut_({ ok: false, state: 'Blocked' });\n          }\n          const storedPass = String(rowsL[i][4] || '');\n          if (!storedPass) return jsonOut_({ ok: false, state: 'NoPassword' });\n          if (storedPass !== pass) return jsonOut_({ ok: false, state: 'WrongPassword' });\n          if (sessionId) {\n            shL.getRange(i + 2, 3, 1, 2).setValues([[sessionId, new Date().toISOString()]]);\n          }\n          const stateOut = (stL === 'paused' || stL === 'موقوف مؤقتا' || stL === 'موقوف مؤقتاً') ? 'Paused' : 'Active';\n          return jsonOut_({ ok: true, state: stateOut });\n        }\n      }\n      return jsonOut_({ ok: false, state: 'Unregistered' });\n    }\n\n    if (action === 'deleteRow') {\n      const dSheet = payload.sheet === 'Request' ? 'Request' : 'Broker';\n      const shD = ss.getSheetByName(dSheet);\n      const dId = String(payload.rowId || '').trim();\n      const dRowNum = Number(payload.sheetRow || 0);\n      const idCol = dSheet === 'Broker' ? 16 : 10;\n      if (shD && shD.getLastRow() >= 2) {\n        if (dId) {\n          const ids = shD.getRange(2, idCol, shD.getLastRow() - 1, 1).getValues();\n          for (let i = 0; i < ids.length; i++) {\n            if (String(ids[i][0] || '').trim() === dId) {\n              shD.deleteRow(i + 2);\n              return jsonOut_({ ok: true });\n            }\n          }\n        }\n        if (dRowNum >= 2 && dRowNum <= shD.getLastRow()) {\n          shD.deleteRow(dRowNum);\n        }\n      }\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'renameEmployee') {\n      const oldName = String(payload.oldEmployee || '').trim();\n      const newName = String(payload.newEmployee || '').trim();\n      if (oldName && newName) renameEmployeeEverywhere_(ss, oldName, newName);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'reassignBroker') {\n      const brokerName = String(payload.brokerName || '').trim();\n      const targetEmp = String(payload.targetEmployee || '').trim();\n      const fromEmp = String(payload.fromEmployee || '').trim();\n      if (brokerName && targetEmp) reassignBrokerToEmployee_(ss, brokerName, fromEmp, targetEmp);\n      return jsonOut_({ ok: true });\n    }\n\n    if (action === 'claimSession') {\n      const targetEmp = String(payload.employee || '').trim();\n      const sessionId = String(payload.sessionId || '').trim();\n      return jsonOut_(checkEmployeeAccessAndSession_(ss, targetEmp, sessionId, true));\n    }\n\n    const sheetName = payload.sheet === 'Request' ? 'Request' : 'Broker';\n    const row = payload.row || {};\n    const employee = String(payload.employee || row.employee || '').trim();\n    const sessionId = String(payload.sessionId || '').trim();\n    const isAdmin = String(payload.role || '').trim() === 'admin';\n\n    if (!isAdmin && employee) {\n      const check = checkEmployeeAccessAndSession_(ss, employee, sessionId, true);\n      if (check.state === 'Blocked') return jsonOut_({ ok: false, blocked: true, error: 'Account blocked' });\n      if (check.state === 'Unregistered') return jsonOut_({ ok: false, unregistered: true, error: 'Account unregistered' });\n      if (check.state === 'InUse') return jsonOut_({ ok: false, inUse: true, error: 'Session in use' });\n    }\n\n    const rowId = String(row.rowId || '').trim();\n    const sh = ensureSheetWithHeaders_(ss, sheetName);\n\n    if (sheetName === 'Broker') {\n      const values = [\n        employee,\n        row.prokerName || '',\n        row.role || '',\n        row.phone || '',\n        Number(row.salesCount || 0),\n        row.oriDate || '',\n        row.oriStatus || 'لا',\n        Number(row.oriCount || 0),\n        row.wsStatus || 'لا',\n        Number(row.wsCount || 0),\n        row.rating || '',\n        Number(row.reqCount || 0),\n        row.noteDate || '',\n        row.notes || '',\n        JSON.stringify(row.notesHistory || []),\n        rowId,\n        String(row.sharedEmployee || '').trim(),\n        String(row.location || '').trim(),\n        String(row.createdAt || '').trim()\n      ];\n      upsertRowByIdOrIndex_(sh, rowId, 16, row.sheetRow, values);\n    } else {\n      const values = [\n        employee,\n        row.company || '',\n        row.agentName || '',\n        row.phone || '',\n        row.reqDate || '',\n        row.reqType || '',\n        row.editDate || '',\n        row.details || '',\n        JSON.stringify(row.detailsHistory || []),\n        rowId,\n        row.reqStatus === 'Closed' ? 'Closed' : 'Open',\n        String(row.closeReason || '').trim(),\n        String(row.closeNote || '').trim(),\n        String(row.closedAt || '').trim(),\n        String(row.closedBy || '').trim(),\n        row.visitDone ? 'Yes' : '',\n        String(row.visitDate || '').trim(),\n        String(row.visitNote || '').trim()\n      ];\n      upsertRowByIdOrIndex_(sh, rowId, 10, row.sheetRow, values);\n    }\n\n    return jsonOut_({ ok: true, verified: true, ts: new Date().toISOString() });\n  } catch (err) {\n    return jsonOut_({ ok: false, error: String(err) });\n  }\n}\n\nfunction restoreFullBackup_(ss, payload) {\n  const brokers = Array.isArray(payload.brokers) ? payload.brokers : [];\n  const requests = Array.isArray(payload.requests) ? payload.requests : [];\n  const access = Array.isArray(payload.access) ? payload.access : [];\n  const subAdmins = Array.isArray(payload.subAdmins) ? payload.subAdmins : [];\n\n  // 1. Restore Broker sheet\n  const shB = ensureSheetWithHeaders_(ss, 'Broker');\n  if (shB.getLastRow() > 1) {\n    shB.getRange(2, 1, shB.getLastRow() - 1, Math.max(19, shB.getLastColumn())).clearContent();\n  }\n  const brokerValues = brokers\n    .filter(b => b && String(b.prokerName || '').trim())\n    .map(b => [\n      String(b.employee || '').trim(),\n      String(b.prokerName || '').trim(),\n      String(b.role || ''),\n      String(b.phone || ''),\n      Number(b.salesCount || 0),\n      String(b.oriDate || ''),\n      String(b.oriStatus || 'لا'),\n      Number(b.oriCount || 0),\n      String(b.wsStatus || 'لا'),\n      Number(b.wsCount || 0),\n      String(b.rating || ''),\n      Number(b.reqCount || 0),\n      String(b.noteDate || ''),\n      String(b.notes || ''),\n      JSON.stringify(b.notesHistory || []),\n      String(b.rowId || ''),\n      String(b.sharedEmployee || '').trim(),\n      String(b.location || '').trim(),\n      String(b.createdAt || '').trim()\n    ]);\n  if (brokerValues.length > 0) {\n    shB.getRange(2, 1, brokerValues.length, 19).setValues(brokerValues);\n  }\n\n  // 2. Restore Request sheet\n  const shR = ensureSheetWithHeaders_(ss, 'Request');\n  if (shR.getLastRow() > 1) {\n    shR.getRange(2, 1, shR.getLastRow() - 1, Math.max(18, shR.getLastColumn())).clearContent();\n  }\n  const reqValues = requests\n    .filter(r => r && (String(r.company || '').trim() || String(r.agentName || '').trim() || String(r.details || '').trim()))\n    .map(r => [\n      String(r.employee || '').trim(),\n      String(r.company || '').trim(),\n      String(r.agentName || '').trim(),\n      String(r.phone || ''),\n      String(r.reqDate || ''),\n      String(r.reqType || ''),\n      String(r.editDate || ''),\n      String(r.details || ''),\n      JSON.stringify(r.detailsHistory || []),\n      String(r.rowId || ''),\n      r.reqStatus === 'Closed' ? 'Closed' : 'Open',\n      String(r.closeReason || '').trim(),\n      String(r.closeNote || '').trim(),\n      String(r.closedAt || '').trim(),\n      String(r.closedBy || '').trim(),\n      r.visitDone ? 'Yes' : '',\n      String(r.visitDate || '').trim(),\n      String(r.visitNote || '').trim()\n    ]);\n  if (reqValues.length > 0) {\n    shR.getRange(2, 1, reqValues.length, 18).setValues(reqValues);\n  }\n\n  // 3. Restore Access sheet (preserving existing passwords where employee names match)\n  if (access.length > 0) {\n    const shA = ensureAccessSheet_(ss);\n    const existingPassMap = {};\n    if (shA.getLastRow() >= 2) {\n      const prevRows = shA.getRange(2, 1, shA.getLastRow() - 1, Math.max(5, shA.getLastColumn())).getValues();\n      prevRows.forEach(r => {\n        const k = String(r[0] || '').trim().toLowerCase();\n        if (k) existingPassMap[k] = String(r[4] || '');\n      });\n      shA.getRange(2, 1, shA.getLastRow() - 1, Math.max(5, shA.getLastColumn())).clearContent();\n    }\n    const accValues = access\n      .filter(a => a && String(a.employee || '').trim())\n      .map(a => {\n        const name = String(a.employee || '').trim();\n        return [\n          name,\n          String(a.status || 'Active'),\n          '',\n          String(a.updatedAt || new Date().toISOString()),\n          existingPassMap[name.toLowerCase()] || ''\n        ];\n      });\n    if (accValues.length > 0) {\n      shA.getRange(2, 1, accValues.length, 5).setValues(accValues);\n    }\n  }\n\n  // 4. Restore Admins sheet (preserving existing passwords where usernames match)\n  if (subAdmins.length > 0) {\n    const shAdm = ensureAdminsSheet_(ss);\n    const existingAdmPass = {};\n    if (shAdm.getLastRow() >= 2) {\n      const prevAdm = shAdm.getRange(2, 1, shAdm.getLastRow() - 1, 5).getValues();\n      prevAdm.forEach(r => {\n        const k = String(r[0] || '').trim().toLowerCase();\n        if (k) existingAdmPass[k] = String(r[1] || '');\n      });\n      shAdm.getRange(2, 1, shAdm.getLastRow() - 1, 5).clearContent();\n    }\n    const admValues = subAdmins\n      .filter(a => a && String(a.username || '').trim())\n      .map(a => {\n        const u = String(a.username || '').trim();\n        return [\n          u,\n          existingAdmPass[u.toLowerCase()] || '',\n          String(a.status || 'Active'),\n          JSON.stringify(a.permissions || {}),\n          String(a.updatedAt || new Date().toISOString())\n        ];\n      });\n    if (admValues.length > 0) {\n      shAdm.getRange(2, 1, admValues.length, 5).setValues(admValues);\n    }\n  }\n\n  return {\n    ok: true,\n    verified: true,\n    restoredBrokers: brokerValues.length,\n    restoredRequests: reqValues.length\n  };\n}\n\nfunction jsonOut_(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction ensureAdminsSheet_(ss) {\n  let sh = ss.getSheetByName('Admins');\n  if (!sh) {\n    sh = ss.insertSheet('Admins');\n    sh.appendRow(['Username', 'Password', 'Status', 'PermissionsJson', 'UpdatedAt']);\n  } else if (sh.getLastRow() === 0) {\n    sh.appendRow(['Username', 'Password', 'Status', 'PermissionsJson', 'UpdatedAt']);\n  }\n  return sh;\n}\n\nfunction readAdminsList_(ss) {\n  const sh = ss.getSheetByName('Admins');\n  if (!sh || sh.getLastRow() < 2) return [];\n  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, Math.max(5, sh.getLastColumn())).getValues();\n  return rows.map(r => ({\n    username: String(r[0] || '').trim(),\n    status: String(r[2] || 'Active').trim(),\n    permissions: safeParseJson_(r[3], {}),\n    updatedAt: String(r[4] || '').trim()\n  })).filter(x => x.username);\n}\n\nfunction saveSubAdmin_(ss, username, password, status, permissions) {\n  const clean = String(username || '').trim();\n  if (!clean) return;\n  const sh = ensureAdminsSheet_(ss);\n  const nowStr = new Date().toISOString();\n  const permsJson = JSON.stringify(permissions || {});\n  const lastRow = sh.getLastRow();\n  if (lastRow >= 2) {\n    const rows = sh.getRange(2, 1, lastRow - 1, 5).getValues();\n    for (let i = 0; i < rows.length; i++) {\n      if (String(rows[i][0] || '').trim().toLowerCase() === clean.toLowerCase()) {\n        const nextPass = String(password || '').trim() ? String(password) : String(rows[i][1] || '');\n        sh.getRange(i + 2, 1, 1, 5).setValues([[clean, nextPass, status || 'Active', permsJson, nowStr]]);\n        return;\n      }\n    }\n  }\n  sh.appendRow([clean, String(password || ''), status || 'Active', permsJson, nowStr]);\n}\n\nfunction deleteSubAdmin_(ss, username) {\n  const clean = String(username || '').trim().toLowerCase();\n  const sh = ss.getSheetByName('Admins');\n  if (!sh || sh.getLastRow() < 2 || !clean) return;\n  const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();\n  for (let i = vals.length - 1; i >= 0; i--) {\n    if (String(vals[i][0] || '').trim().toLowerCase() === clean) {\n      sh.deleteRow(i + 2);\n    }\n  }\n}\n\nfunction loginSubAdmin_(ss, username, password) {\n  const clean = String(username || '').trim().toLowerCase();\n  const sh = ss.getSheetByName('Admins');\n  if (!sh || sh.getLastRow() < 2 || !clean) return { ok: false, state: 'NotFound' };\n  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues();\n  for (let i = 0; i < rows.length; i++) {\n    if (String(rows[i][0] || '').trim().toLowerCase() === clean) {\n      const st = String(rows[i][2] || 'Active').trim().toLowerCase();\n      if (st === 'blocked' || st === 'inactive' || st === 'موقوف') return { ok: false, state: 'Blocked' };\n      if (String(rows[i][1] || '') !== String(password || '')) return { ok: false, state: 'WrongPassword' };\n      return {\n        ok: true,\n        admin: {\n          username: String(rows[i][0] || '').trim(),\n          status: String(rows[i][2] || 'Active').trim(),\n          permissions: safeParseJson_(rows[i][3], {})\n        }\n      };\n    }\n  }\n  return { ok: false, state: 'NotFound' };\n}\n\nfunction deleteEmployeeFromAccess_(ss, empName) {\n  const clean = String(empName || '').trim().toLowerCase();\n  if (!clean) return;\n  ['Access', 'Broker', 'Request'].forEach(tabName => {\n    const sh = tabName === 'Access' ? ensureAccessSheet_(ss) : ss.getSheetByName(tabName);\n    if (!sh || sh.getLastRow() < 2) return;\n    const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();\n    for (let i = vals.length - 1; i >= 0; i--) {\n      if (String(vals[i][0] || '').trim().toLowerCase() === clean) {\n        sh.deleteRow(i + 2);\n      }\n    }\n    if (tabName === 'Broker' && sh.getLastRow() >= 2 && sh.getLastColumn() >= 17) {\n      const sharedVals = sh.getRange(2, 17, sh.getLastRow() - 1, 1).getValues();\n      for (let i = 0; i < sharedVals.length; i++) {\n        if (String(sharedVals[i][0] || '').trim().toLowerCase() === clean) {\n          sh.getRange(i + 2, 17).setValue('');\n        }\n      }\n    }\n  });\n}\n\nfunction ensureAuditSheet_(ss) {\n  let sh = ss.getSheetByName('AuditLog');\n  const headers = ['Log ID', 'Timestamp', 'Actor', 'Actor Role', 'Action', 'Sheet', 'Target', 'Details'];\n  if (!sh) {\n    sh = ss.insertSheet('AuditLog');\n    sh.appendRow(headers);\n  } else if (sh.getLastRow() === 0) {\n    sh.appendRow(headers);\n  }\n  return sh;\n}\n\nfunction appendAuditLogEntry_(ss, entry) {\n  const sh = ensureAuditSheet_(ss);\n  sh.appendRow([\n    String(entry.id || ('aud_' + Date.now())),\n    String(entry.timestamp || new Date().toISOString()),\n    String(entry.actor || ''),\n    String(entry.actorRole || 'subadmin'),\n    String(entry.action || ''),\n    String(entry.sheet || 'System'),\n    String(entry.target || ''),\n    String(entry.details || '')\n  ]);\n  // Keep latest 500 log rows so sheet stays fast\n  if (sh.getLastRow() > 505) {\n    sh.deleteRows(2, sh.getLastRow() - 501);\n  }\n}\n\nfunction readAuditLog_(ss) {\n  const sh = ss.getSheetByName('AuditLog');\n  if (!sh || sh.getLastRow() < 2) return [];\n  const total = sh.getLastRow() - 1;\n  const startRow = Math.max(2, sh.getLastRow() - 299);\n  const count = sh.getLastRow() - startRow + 1;\n  const rows = sh.getRange(startRow, 1, count, Math.max(8, sh.getLastColumn())).getValues();\n  return rows.map(r => ({\n    id: String(r[0] || ''),\n    timestamp: String(r[1] || ''),\n    actor: String(r[2] || ''),\n    actorRole: String(r[3] || 'subadmin'),\n    action: String(r[4] || ''),\n    sheet: String(r[5] || 'System'),\n    target: String(r[6] || ''),\n    details: String(r[7] || '')\n  })).filter(x => x.actor || x.action).reverse();\n}\n\nfunction ensureAccessSheet_(ss) {\n  let sh = ss.getSheetByName('Access');\n  if (!sh) {\n    sh = ss.insertSheet('Access');\n    sh.appendRow(['Employee', 'Status', 'SessionId', 'UpdatedAt', 'Password']);\n  } else if (sh.getLastRow() === 0) {\n    sh.appendRow(['Employee', 'Status', 'SessionId', 'UpdatedAt', 'Password']);\n  } else {\n    if (sh.getLastColumn() < 4) {\n      sh.getRange(1, 3, 1, 2).setValues([['SessionId', 'UpdatedAt']]);\n    }\n    if (sh.getLastColumn() < 5) {\n      sh.getRange(1, 5, 1, 1).setValues([['Password']]);\n    }\n  }\n  return sh;\n}\n\nfunction setEmployeePassword_(ss, empName, newPass, stP) {\n  const clean = String(empName || '').trim();\n  if (!clean) return;\n  const shP = ensureAccessSheet_(ss);\n  const lastP = shP.getLastRow();\n  const nowP = new Date().toISOString();\n  if (lastP >= 2) {\n    const rowsP = shP.getRange(2, 1, lastP - 1, 1).getValues();\n    for (let i = 0; i < rowsP.length; i++) {\n      if (String(rowsP[i][0] || '').trim().toLowerCase() === clean.toLowerCase()) {\n        shP.getRange(i + 2, 5, 1, 1).setValue(newPass);\n        if (stP) shP.getRange(i + 2, 2, 1, 1).setValue(stP);\n        shP.getRange(i + 2, 4, 1, 1).setValue(nowP);\n        return;\n      }\n    }\n  }\n  shP.appendRow([clean, stP || 'Active', '', nowP, newPass]);\n}\n\nfunction checkEmployeeAccessAndSession_(ss, empName, sessionId, bindIfFree) {\n  const clean = String(empName || '').trim();\n  if (!clean) return { ok: false, state: 'Unregistered' };\n  const sh = ensureAccessSheet_(ss);\n  const lastRow = sh.getLastRow();\n  const nowStr = new Date().toISOString();\n  if (lastRow >= 2) {\n    const rows = sh.getRange(2, 1, lastRow - 1, Math.max(5, sh.getLastColumn())).getValues();\n    for (let i = 0; i < rows.length; i++) {\n      if (String(rows[i][0] || '').trim().toLowerCase() === clean.toLowerCase()) {\n        const st = String(rows[i][1] || 'Active').trim().toLowerCase();\n        if (st === 'blocked' || st === 'inactive' || st === 'no' || st === 'موقوف' || st === 'محظور') {\n          return { ok: false, state: 'Blocked' };\n        }\n        const existingSess = String(rows[i][2] || '').trim();\n        const lastUpd = new Date(String(rows[i][3] || '')).getTime();\n        const staleMs = 15 * 60 * 1000;\n        const isExpired = !lastUpd || (Date.now() - lastUpd > staleMs);\n        if (existingSess && sessionId && existingSess !== sessionId && !isExpired) {\n          return { ok: false, state: 'InUse' };\n        }\n        if (bindIfFree && sessionId) {\n          sh.getRange(i + 2, 3, 1, 2).setValues([[sessionId, nowStr]]);\n        } else if (sessionId && existingSess === sessionId) {\n          sh.getRange(i + 2, 4, 1, 1).setValue(nowStr);\n        }\n        return { ok: true, state: (st === 'paused' || st === 'موقوف مؤقتا' || st === 'موقوف مؤقتاً') ? 'Paused' : 'Active' };\n      }\n    }\n  }\n  return { ok: false, state: 'Unregistered' };\n}\n\nfunction setEmployeeAccessStatus_(ss, empName, status, clearSession, password) {\n  const clean = String(empName || '').trim();\n  if (!clean) return;\n  const sh = ensureAccessSheet_(ss);\n  const lastRow = sh.getLastRow();\n  const nowStr = new Date().toISOString();\n  if (lastRow >= 2) {\n    const rows = sh.getRange(2, 1, lastRow - 1, Math.max(5, sh.getLastColumn())).getValues();\n    for (let i = 0; i < rows.length; i++) {\n      if (String(rows[i][0] || '').trim().toLowerCase() === clean.toLowerCase()) {\n        sh.getRange(i + 2, 2, 1, 1).setValue(status);\n        if (password !== null) {\n          sh.getRange(i + 2, 5, 1, 1).setValue(password);\n        }\n        if (clearSession || status.toLowerCase() === 'blocked') {\n          sh.getRange(i + 2, 3, 1, 2).setValues([['', nowStr]]);\n        } else {\n          sh.getRange(i + 2, 4, 1, 1).setValue(nowStr);\n        }\n        return;\n      }\n    }\n  }\n  sh.appendRow([clean, status, '', nowStr, password || '']);\n}\n\nfunction renameEmployeeEverywhere_(ss, oldName, newName) {\n  const shAcc = ensureAccessSheet_(ss);\n  const accLast = shAcc.getLastRow();\n  let foundInAccess = false;\n  if (accLast >= 2) {\n    const vals = shAcc.getRange(2, 1, accLast - 1, 1).getValues();\n    for (let i = 0; i < vals.length; i++) {\n      if (String(vals[i][0] || '').trim().toLowerCase() === oldName.toLowerCase()) {\n        shAcc.getRange(i + 2, 1).setValue(newName);\n        foundInAccess = true;\n      }\n    }\n  }\n  if (!foundInAccess) {\n    shAcc.appendRow([newName, 'Active', '', new Date().toISOString(), '']);\n  }\n  ['Broker', 'Request'].forEach(tab => {\n    const sh = ss.getSheetByName(tab);\n    if (sh && sh.getLastRow() >= 2) {\n      const empCol = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();\n      for (let i = 0; i < empCol.length; i++) {\n        if (String(empCol[i][0] || '').trim().toLowerCase() === oldName.toLowerCase()) {\n          sh.getRange(i + 2, 1).setValue(newName);\n        }\n      }\n      if (tab === 'Broker' && sh.getLastColumn() >= 17) {\n        const sharedCol = sh.getRange(2, 17, sh.getLastRow() - 1, 1).getValues();\n        for (let i = 0; i < sharedCol.length; i++) {\n          if (String(sharedCol[i][0] || '').trim().toLowerCase() === oldName.toLowerCase()) {\n            sh.getRange(i + 2, 17).setValue(newName);\n          }\n        }\n      }\n    }\n  });\n}\n\nfunction reassignBrokerToEmployee_(ss, brokerName, fromEmp, targetEmp) {\n  ['Broker', 'Request'].forEach(tab => {\n    const sh = ss.getSheetByName(tab);\n    if (sh && sh.getLastRow() >= 2) {\n      const data = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues();\n      for (let i = 0; i < data.length; i++) {\n        const rEmp = String(data[i][0] || '').trim().toLowerCase();\n        const rName = String(data[i][1] || '').trim().toLowerCase();\n        if (rName === brokerName.toLowerCase() && (!fromEmp || rEmp === fromEmp.toLowerCase())) {\n          sh.getRange(i + 2, 1).setValue(targetEmp);\n        }\n      }\n    }\n  });\n}\n\nfunction readAccessList_(ss) {\n  const sh = ensureAccessSheet_(ss);\n  if (sh.getLastRow() < 2) return [];\n  const cols = Math.max(5, sh.getLastColumn());\n  return sh.getRange(2, 1, sh.getLastRow() - 1, cols).getValues().map(r => ({\n    employee: String(r[0] || '').trim(),\n    status: String(r[1] || 'Active').trim(),\n    sessionId: String(r[2] || '').trim(),\n    updatedAt: String(r[3] || '').trim(),\n    hasPassword: String(r[4] || '').trim().length > 0\n  })).filter(x => x.employee);\n}\n\nfunction ensureSheetWithHeaders_(ss, name) {\n  let sh = ss.getSheetByName(name);\n  if (!sh) sh = ss.insertSheet(name);\n  const headers = name === 'Broker'\n    ? ['Employee','Broker Name','Role','Phone','Sales Count','Orientation Date','Orientation Status','Orientation Count','WorkShop Status','WorkShop Count','Company Rating','Request Count','Note Date','Latest Notes','Notes History','Row ID','Shared Employee','Location','Received Date']\n    : ['Employee','Broker Name','Agent Name','Agent Phone','Request Date','Request Type','Edit Date','Request Details','Details History','Row ID','Request Status','Close Reason','Close Note','Closed At','Closed By','Visit Done','Visit Date','Visit Note'];\n  if (sh.getLastRow() === 0) {\n    sh.appendRow(headers);\n  } else {\n    const existingCols = sh.getLastColumn();\n    if (existingCols < headers.length) {\n      const missing = headers.slice(existingCols);\n      sh.getRange(1, existingCols + 1, 1, missing.length).setValues([missing]);\n    }\n  }\n  return sh;\n}\n\nfunction upsertRowByIdOrIndex_(sh, rowId, idColIndex, sheetRow, values) {\n  const lastRow = sh.getLastRow();\n  if (rowId && lastRow >= 2) {\n    const ids = sh.getRange(2, idColIndex, lastRow - 1, 1).getValues();\n    for (let i = 0; i < ids.length; i++) {\n      if (String(ids[i][0] || '').trim() === rowId) {\n        sh.getRange(i + 2, 1, 1, values.length).setValues([values]);\n        return;\n      }\n    }\n  }\n  const empVal = String(values[0] || '').trim().toLowerCase();\n  const nameVal = String(values[1] || '').trim().toLowerCase();\n  if (idColIndex === 16 && nameVal && lastRow >= 2) {\n    const existing = sh.getRange(2, 1, lastRow - 1, 2).getValues();\n    for (let i = 0; i < existing.length; i++) {\n      const rEmp = String(existing[i][0] || '').trim().toLowerCase();\n      const rName = String(existing[i][1] || '').trim().toLowerCase();\n      if (rName === nameVal && (!empVal || !rEmp || rEmp === empVal)) {\n        sh.getRange(i + 2, 1, 1, values.length).setValues([values]);\n        return;\n      }\n    }\n  }\n  if (sheetRow && Number(sheetRow) >= 2 && Number(sheetRow) <= lastRow) {\n    sh.getRange(Number(sheetRow), 1, 1, values.length).setValues([values]);\n    return;\n  }\n  sh.appendRow(values);\n}\n\nfunction formatDateCell_(v) {\n  if (!v) return '';\n  if (v instanceof Date) {\n    return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');\n  }\n  return String(v);\n}\n\nfunction readSheetRows_(ss, name) {\n  const sh = ss.getSheetByName(name);\n  if (!sh || sh.getLastRow() < 2) return [];\n  const cols = Math.max(sh.getLastColumn(), name === 'Broker' ? 19 : 18);\n  const data = sh.getRange(2, 1, sh.getLastRow() - 1, cols).getValues();\n  if (name === 'Broker') {\n    return data.map((r, idx) => ({\n      sheetRow: idx + 2,\n      employee: String(r[0] || ''),\n      prokerName: String(r[1] || ''),\n      role: String(r[2] || ''),\n      phone: String(r[3] || ''),\n      salesCount: Number(r[4] || 0),\n      oriDate: formatDateCell_(r[5]),\n      oriStatus: String(r[6] || 'لا'),\n      oriCount: Number(r[7] || 0),\n      wsStatus: String(r[8] || 'لا'),\n      wsCount: Number(r[9] || 0),\n      rating: String(r[10] || ''),\n      reqCount: Number(r[11] || 0),\n      noteDate: formatDateCell_(r[12]),\n      notes: String(r[13] || ''),\n      notesHistory: safeParseJson_(r[14], []),\n      rowId: String(r[15] || ('b_sheet_' + (idx + 2))),\n      sharedEmployee: String(r[16] || ''),\n      location: String(r[17] || ''),\n      createdAt: formatDateCell_(r[18])\n    }));\n  }\n  return data.map((r, idx) => ({\n    sheetRow: idx + 2,\n    employee: String(r[0] || ''),\n    company: String(r[1] || ''),\n    agentName: String(r[2] || ''),\n    phone: String(r[3] || ''),\n    reqDate: formatDateCell_(r[4]),\n    reqType: String(r[5] || ''),\n    editDate: formatDateCell_(r[6]),\n    details: String(r[7] || ''),\n    detailsHistory: safeParseJson_(r[8], []),\n    rowId: String(r[9] || ('r_sheet_' + (idx + 2))),\n    reqStatus: String(r[10] || 'Open'),\n    closeReason: String(r[11] || ''),\n    closeNote: String(r[12] || ''),\n    closedAt: String(r[13] || ''),\n    closedBy: String(r[14] || ''),\n    visitDone: String(r[15] || '').trim().toLowerCase() === 'yes' || r[15] === true,\n    visitDate: formatDateCell_(r[16]),\n    visitNote: String(r[17] || '')\n  }));\n}\n\nfunction safeParseJson_(val, fallback) {\n  try {\n    if (!val) return fallback;\n    return typeof val === 'string' ? JSON.parse(val) : val;\n  } catch (e) {\n    return fallback;\n  }\n}"
 				})]
 			}),
 			devAuthOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -26210,8 +26543,8 @@ var AuditLogView = ({ lang, entries, lastSeenTimestamp, hasAuditEndpoint, loadin
 				className: "px-4 py-3 rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-300 dark:border-amber-800/80 text-amber-900 dark:text-amber-200 text-xs font-semibold flex items-start gap-2.5",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
 					lang,
-					ar: "لتفعيل المزامنة السحابية لسجل تعديلات الأدمن والميزات الجديدة في Google Sheets، حدّث كود Apps Script للنسخة v5 من تبويب (إعدادات الشيت) ثم اضغط Deploy > Manage deployments > Edit > New version (بنفس الرابط وبدون فقد أي بيانات).",
-					en: "To enable cloud sync for the Audit Log and new fields in Google Sheets, update Apps Script to v5 from Sheet Settings via Deploy > Manage deployments > Edit > New version (same URL, zero data loss)."
+					ar: "لتفعيل المزامنة السحابية لسجل تعديلات الأدمن والفيست والميزات الجديدة في Google Sheets، حدّث كود Apps Script للنسخة v6 من تبويب (إعدادات الشيت) ثم اضغط Deploy > Manage deployments > Edit > New version (بنفس الرابط وبدون فقد أي بيانات).",
+					en: "To enable cloud sync for the Audit Log, Visits, and new fields in Google Sheets, update Apps Script to v6 from Sheet Settings via Deploy > Manage deployments > Edit > New version (same URL, zero data loss)."
 				}) })]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -27438,6 +27771,147 @@ var CloseRequestModal = ({ open, lang, companyName, agentName, onClose, onConfir
 		})
 	});
 };
+var RecordVisitModal = ({ open, lang, companyName, agentName, initialVisitDone, initialVisitDate, initialVisitNote, onClose, onConfirm, onRemoveVisit }) => {
+	const [visitDate, setVisitDate] = (0, import_react.useState)("");
+	const [visitNote, setVisitNote] = (0, import_react.useState)("");
+	const [error, setError] = (0, import_react.useState)(null);
+	(0, import_react.useEffect)(() => {
+		if (open) {
+			setVisitDate(initialVisitDone ? initialVisitDate || "" : "");
+			setVisitNote(initialVisitDone ? initialVisitNote || "" : "");
+			setError(null);
+		}
+	}, [
+		open,
+		initialVisitDone,
+		initialVisitDate,
+		initialVisitNote
+	]);
+	const setToday = () => {
+		const d = /* @__PURE__ */ new Date();
+		const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+		setVisitDate(today);
+		setError(null);
+	};
+	const handleSubmit = (e) => {
+		e.preventDefault();
+		const cleanDate = visitDate.trim();
+		if (!cleanDate) {
+			setError(t(lang, "يرجى تحديد تاريخ الفيست أولاً قبل الحفظ", "Please select the visit date first"));
+			return;
+		}
+		onConfirm(cleanDate, visitNote.trim());
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalShell, {
+		open,
+		onClose,
+		title: initialVisitDone ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+			lang,
+			ar: "تعديل بيانات الفيست",
+			en: "Edit Site Visit"
+		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+			lang,
+			ar: "تسجيل فيست على الريكوست",
+			en: "Record Site Visit"
+		}),
+		subtitle: [companyName, agentName].filter(Boolean).join(" · ") || void 0,
+		icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { className: "w-4 h-4 text-[#E6C782]" }),
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+			onSubmit: handleSubmit,
+			className: "space-y-4",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-2 mb-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						className: "block text-xs font-bold text-slate-700 dark:text-slate-200",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+							lang,
+							ar: "تاريخ الفيست *",
+							en: "Visit Date *"
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: setToday,
+						className: "text-[11px] font-bold text-[#9A742B] dark:text-[#E6C782] hover:underline cursor-pointer",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+							lang,
+							ar: "تعيين تاريخ اليوم",
+							en: "Set Today"
+						})
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					type: "date",
+					dir: "ltr",
+					autoFocus: true,
+					value: visitDate,
+					onChange: (e) => {
+						setVisitDate(e.target.value);
+						if (error) setError(null);
+					},
+					className: "w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1220] border border-slate-200 dark:border-slate-700 text-sm font-mono font-bold text-center focus:outline-none focus:ring-2 focus:ring-[#C69C4B]"
+				})] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						className: "block text-xs font-bold text-slate-700 dark:text-slate-200",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+							lang,
+							ar: "ملاحظة الفيست (اختياري)",
+							en: "Visit Note (Optional)"
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+						rows: 2,
+						value: visitNote,
+						onChange: (e) => setVisitNote(e.target.value),
+						placeholder: t(lang, "مثال: حضر العميل مع البروكر لمعاينة المشروع — مهتم بوحدة 160م...", "e.g. Client & broker visited project site — interested in 160m unit..."),
+						className: "w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1220] border border-slate-200 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#C69C4B] resize-none"
+					})]
+				}),
+				error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-xs font-bold text-red-700 dark:text-red-300",
+					children: error
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: initialVisitDone && onRemoveVisit && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onRemoveVisit,
+						className: "px-3 py-2 rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/35 hover:bg-red-100 dark:hover:bg-red-950/60 text-red-700 dark:text-red-300 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+							lang,
+							ar: "إلغاء الفيست",
+							en: "Remove Visit"
+						})]
+					}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onClose,
+							className: "px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+								lang,
+								ar: "إلغاء",
+								en: "Cancel"
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "submit",
+							className: "px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5" }), initialVisitDone ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+								lang,
+								ar: "حفظ تعديل الفيست",
+								en: "Save Visit"
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BiText, {
+								lang,
+								ar: "تأكيد تسجيل الفيست",
+								en: "Confirm Visit"
+							})]
+						})]
+					})]
+				})
+			]
+		})
+	});
+};
 // src/App.tsx
 var REMOVED_EMPLOYEES_KEY = "eldaly_removed_employees_v5";
 var MAX_UNDO = 60;
@@ -27524,7 +27998,10 @@ var AUDIT_FIELD_LABELS = {
 	reqDate: "تاريخ الطلب",
 	reqType: "نوع الطلب",
 	editDate: "تاريخ التعديل",
-	details: "التفاصيل"
+	details: "التفاصيل",
+	visitDone: "حالة الفيست",
+	visitDate: "تاريخ الفيست",
+	visitNote: "ملاحظة الفيست"
 };
 function App() {
 	const [lang, setLang] = (0, import_react.useState)(() => {
@@ -27589,7 +28066,12 @@ function App() {
 		location: b.location || "",
 		createdAt: b.createdAt || ""
 	})));
-	const [allReqs, setAllReqs] = (0, import_react.useState)(() => loadJson(STORAGE_KEYS.reqCache, []));
+	const [allReqs, setAllReqs] = (0, import_react.useState)(() => loadJson(STORAGE_KEYS.reqCache, []).map((r) => ({
+		...r,
+		visitDone: Boolean(r.visitDone),
+		visitDate: r.visitDate || "",
+		visitNote: r.visitNote || ""
+	})));
 	const [accessList, setAccessList] = (0, import_react.useState)(() => loadJson(STORAGE_KEYS.accessCache, []));
 	const [subAdmins, setSubAdmins] = (0, import_react.useState)(() => {
 		return loadJson(STORAGE_KEYS.subAdminsCache, []).map((adm) => {
@@ -27620,6 +28102,7 @@ function App() {
 	const [noteModal, setNoteModal] = (0, import_react.useState)(null);
 	const [companyOptionsRowId, setCompanyOptionsRowId] = (0, import_react.useState)(null);
 	const [closeReqRowId, setCloseReqRowId] = (0, import_react.useState)(null);
+	const [visitReqRowId, setVisitReqRowId] = (0, import_react.useState)(null);
 	const [deleteConfirm, setDeleteConfirm] = (0, import_react.useState)(null);
 	const [dupModal, setDupModal] = (0, import_react.useState)(null);
 	const [unregModal, setUnregModal] = (0, import_react.useState)(null);
@@ -28576,6 +29059,67 @@ function App() {
 		logSubAdminAction("Request", "إعادة فتح ريكوست", `${row.company || "—"} (${row.agentName || row.employee})`, `كان مقفولاً بسبب: ${row.closeReason || "—"}`);
 		notify(t(lang, "تمت إعادة فتح الريكوست بنجاح", "Request reopened"), "ok");
 	};
+	const handleConfirmRecordVisit = (visitDate, visitNote) => {
+		if (!session || session.readOnly || !visitReqRowId) return;
+		const row = reqsRef.current.find((r) => r.rowId === visitReqRowId);
+		if (!row) {
+			setVisitReqRowId(null);
+			return;
+		}
+		if (session.role === "employee" && row.reqStatus === "Closed") {
+			setVisitReqRowId(null);
+			return;
+		}
+		if (session.role !== "employee") pushUndoSnapshot();
+		const wasVisited = Boolean(row.visitDone);
+		const nextReqs = reqsRef.current.map((r) => r.rowId === visitReqRowId ? {
+			...r,
+			visitDone: true,
+			visitDate,
+			visitNote,
+			dirty: true,
+			synced: false,
+			syncError: void 0,
+			lastModified: (/* @__PURE__ */ new Date()).toISOString().slice(0, 16).replace("T", " "),
+			modifiedBy: session.name
+		} : r);
+		reqsRef.current = nextReqs;
+		setAllReqs(nextReqs);
+		setVisitReqRowId(null);
+		scheduleAutoSync("Request", row.rowId, 80);
+		logSubAdminAction("Request", wasVisited ? "تعديل فيست" : "تسجيل فيست", `${row.company || "—"} (${row.agentName || row.employee})`, `التاريخ: ${visitDate}${visitNote ? ` — ${visitNote}` : ""}`);
+		notify(wasVisited ? t(lang, `تم تحديث بيانات الفيست (${visitDate})`, `Visit updated (${visitDate})`) : t(lang, `تم تسجيل الفيست بنجاح (${visitDate})`, `Site visit recorded (${visitDate})`), "ok");
+	};
+	const handleRemoveVisit = () => {
+		if (!session || session.readOnly || !visitReqRowId) return;
+		const row = reqsRef.current.find((r) => r.rowId === visitReqRowId);
+		if (!row) {
+			setVisitReqRowId(null);
+			return;
+		}
+		if (session.role === "employee" && row.reqStatus === "Closed") {
+			setVisitReqRowId(null);
+			return;
+		}
+		if (session.role !== "employee") pushUndoSnapshot();
+		const nextReqs = reqsRef.current.map((r) => r.rowId === visitReqRowId ? {
+			...r,
+			visitDone: false,
+			visitDate: "",
+			visitNote: "",
+			dirty: true,
+			synced: false,
+			syncError: void 0,
+			lastModified: (/* @__PURE__ */ new Date()).toISOString().slice(0, 16).replace("T", " "),
+			modifiedBy: session.name
+		} : r);
+		reqsRef.current = nextReqs;
+		setAllReqs(nextReqs);
+		setVisitReqRowId(null);
+		scheduleAutoSync("Request", row.rowId, 80);
+		logSubAdminAction("Request", "إلغاء فيست", `${row.company || "—"} (${row.agentName || row.employee})`, row.visitDate ? `كان مسجلاً بتاريخ: ${row.visitDate}` : "");
+		notify(t(lang, "تم إلغاء الفيست من الريكوست", "Site visit removed from request"), "info");
+	};
 	const handleDeleteRequestRow = (rowId) => {
 		if (!session) return;
 		if (!(session.role === "superadmin" || session.role === "subadmin" && session.permissions.deleteRows)) return;
@@ -28985,6 +29529,7 @@ function App() {
 	})();
 	const companyOptionsRow = companyOptionsRowId ? allBrokers.find((b) => b.rowId === companyOptionsRowId) || null : null;
 	const closeReqRow = closeReqRowId ? allReqs.find((r) => r.rowId === closeReqRowId) || null : null;
+	const visitReqRow = visitReqRowId ? allReqs.find((r) => r.rowId === visitReqRowId) || null : null;
 	const unreadAuditCount = isSuperAdmin ? auditLog.filter((e) => !auditLastSeen || e.timestamp && e.timestamp > auditLastSeen).length : 0;
 	const navItems = [
 		{
@@ -29402,6 +29947,7 @@ function App() {
 									rowIndex
 								}),
 								onOpenDetailsModal: handleOpenRequestDetails,
+								onOpenVisitModal: (rid) => setVisitReqRowId(rid),
 								onCloseRequest: (rid) => setCloseReqRowId(rid),
 								onReopenRequest: handleReopenRequest,
 								onDeleteRow: handleDeleteRequestRow,
@@ -29531,6 +30077,18 @@ function App() {
 				onClose: () => setCloseReqRowId(null),
 				onConfirm: handleConfirmCloseRequest
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RecordVisitModal, {
+				open: Boolean(visitReqRow),
+				lang,
+				companyName: visitReqRow?.company || "",
+				agentName: visitReqRow?.agentName || "",
+				initialVisitDone: Boolean(visitReqRow?.visitDone),
+				initialVisitDate: visitReqRow?.visitDate || "",
+				initialVisitNote: visitReqRow?.visitNote || "",
+				onClose: () => setVisitReqRowId(null),
+				onConfirm: handleConfirmRecordVisit,
+				onRemoveVisit: visitReqRow?.visitDone ? handleRemoveVisit : void 0
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConfirmDeleteModal, {
 				open: Boolean(deleteConfirm),
 				lang,
@@ -29608,5 +30166,5 @@ function App() {
 // src/main.tsx
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}));
 </script>
-  </body>
+</body>
 </html>
